@@ -1136,6 +1136,9 @@ const TXT={slo:{start:1,desc:{
 'Chumash houses of tule and willow':'Dome-shaped houses framed with willow poles and covered in tule mats: the traditional Chumash home.',
 'Adobe walls, lime-washed':'Sun-dried bricks of clay, sand and straw, laid in mud mortar and coated with lime plaster to shed rain. Thick walls carried the heavy roof and kept the church cool.',
 'Clapboard siding over the adobe':'In the New England remodel of the 1870s and 1880s, wooden boards were nailed over the old adobe walls.',
+'Sacristy behind the altar':'A thick wall closes the sanctuary. Behind it lies the sacristy, where the priest put on his vestments and the church silver was kept. A side door leads out to the garden.',
+'Rooms behind the church':'Two more adobe rooms stand behind the sacristy, at the back of the church. A 1936 survey of the mission recorded their original openings.',
+'Later wings on the west side':'Newer buildings carry the line of the convento farther west, then turn the corner toward Broad Street. Together they close the garden on that side.',
 'Sanctuary wall':'The altar end of the church. Mission churches were long and narrow because a roof beam could span only so far.',
 'Brick floor, altar and reredos':'A floor of fired brick, a raised sanctuary and the reredos, the decorated screen behind the altar with niches for statues. Mission congregations stood or knelt; there were no pews.',
 'Rafters, ridge beam and tie-beams (vigas)':'Timber rafters ran from the walls up to a ridge beam, with tie-beams across the nave. Big timbers had to be cut in the hills and dragged in.',
@@ -1148,7 +1151,7 @@ const TXT={slo:{start:1,desc:{
 'Five bells, rung by hand':'Three of the Lima bells cracked and were recast in San Francisco as one heavier bell. When the last two originals cracked in the 1990s, they were kept, and five replicas now hang here. San Luis Obispo is the last mission still rung by hand every day.',
 'Façade with arched windows':'The remodeled front, stripped of its porch and belfry after earthquake damage, with tall arched windows.',
 'Wooden belfry and spire':'A New England-style steeple added in the remodel. Fr. John Harnett removed it, with the siding, in the 1930s restoration.',
-'Convento: the friars\' house':'The friars\' house beside the church, with living rooms, offices, a kitchen and rooms for guests. Today it holds the mission museum.',
+'Convento: the friars\' house':'The friars\' house beside the church, two rows of rooms deep, with living rooms, offices, a kitchen and rooms for guests. Today it holds the mission museum.',
 'Convento, clapboarded':'The friars\' house, sided to match the church, with its corredor torn down.',
 'Corredor: eleven round columns, square openings':'A covered walkway along the convento. Its round columns carry a flat beam, giving square openings rather than the arches seen at other missions.',
 'Corredor, closed in beside the church':'The corridor of round columns still runs along the front of the convento. Today the bays nearest the church are closed in. Their end wall faces the church steps, with a grilled window and a small square window above it.',
@@ -1299,17 +1302,18 @@ function shed(o){// o={x0,x1,zH,yH,zL,yL,over,pt,pd}
  use(o.pd);putM(UB,'bed',mx(cx,cy+.12,cz,a,0,0,L,.2,sl));for(let x=o.x0+.5;x<o.x1;x+=1.1)putM(UB,'wood',mx(x,cy-.14,cz,a,0,0,.16,.18,sl));
  use(o.pt);const ts=o.ts||1,ms=[],n=Math.round(L/(.42*ts)),m=Math.ceil(sl/(.48*ts));for(let k=0;k<n;k++)for(let j=0;j<m;j++){const t=(j+.5)*sl/m;ms.push(mx(o.x0+(k+.5)*L/n,o.yH-t*Math.sin(a)+Math.cos(a)*.3,o.zH+t*Math.cos(a)+Math.sin(a)*.3,a,-PI/2,(rnd()-.5)*.05,ts,ts,ts))}inst(TG,'tile',ms)}
 // ---- pieces
-const C={L:38,W:10.4,H:7.6,t:1.3},X=C.W/2,F=C.L/2;
+const C={L:46.8,W:10.4,H:7.6,t:1.3},X=C.W/2,F=C.L/2,ZA=-F+5.6;
 function wallZ(x,z0,z1,h,t,k,ws,y0,y1,w,ne){const zc=(z0+z1)/2,o=Math.sign(x);B(t,y0,z1-z0,k,x,0,zc);B(t,h-y1,z1-z0,k,x,y1,zc);const pts=[z0,...ws.flatMap(z=>[z-w/2,z+w/2]),z1];for(let i=0;i<pts.length;i+=2)B(t,y1-y0,pts[i+1]-pts[i],k,x,y0,(pts[i]+pts[i+1])/2);
  ws.forEach(z=>{if(ne){B(.14,.16,w+.36,'white',x+o*(t/2+.05),y1,z);B(.14,.16,w+.36,'white',x+o*(t/2+.05),y0-.16,z);B(.1,y1-y0,.1,'white',x+o*(t/2-.2),y0,z);B(.1,.1,w,'white',x+o*(t/2-.2),(y0+y1)/2,z)}
   else{B(.12,.2,w+.6,'wood',x+o*(t/2+.04),y1,z);[-.3,-.1,.1,.3].forEach(dz=>CY(.05,y1-y0,'wood',x+o*(t/2-.25),y0,z+dz*w,6))}})}
-function interior(){part('Brick floor, altar and reredos',[0,-.18,0]);const iw=C.W-2*C.t,zb=-F+C.t;
+function interior(){part('Brick floor, altar and reredos',[0,-.18,0]);const iw=C.W-2*C.t,zb=ZA;
  B(iw,.14,C.L-2*C.t,'floor',0,0,0);B(iw,.36,6,'stone',0,.14,zb+3);B(2.6,1.05,1.1,'white',0,.5,zb+3.4);B(2.9,.12,1.3,'wood',0,1.55,zb+3.4);
  B(iw-1.2,5.4,.5,'gilt',0,.5,zb+.3);[[-2,1.5],[0,1.5],[2,1.5],[0,3.6]].forEach(([x,y])=>{B(1,1.7,.08,'dark',x,.5+y,zb+.58);B(1.2,.14,.25,'gilt',x,.5+y+1.75,zb+.62)});B(iw-.8,.3,.7,'gilt',0,5.9,zb+.35);
  B(.14,1.6,.14,'wood',0,6.2,zb+.4);B(.8,.14,.14,'wood',0,7.2,zb+.4);CY(.5,1.2,'wood',X-C.t-.7,1.7,-6,10);B(.18,1.8,.18,'wood',X-C.t-.7,0,-6);}
-function church(ne){const wk=ne?'side':'lime',rise=ne?4.6:2.0,wins=[-12,-4,4,12];
- const zE=ne?F:F-5.5;[-1,1].forEach(s=>{part(s<0?(ne?'Clapboard siding over the adobe':'Adobe walls, lime-washed'):null,[s,0,0]);const x=s*(X-C.t/2);B(C.t+.35,.45,zE+F+.35,'stone',x,0,(zE-F)/2);wallZ(x,-F,zE,C.H,C.t,wk,wins,ne?2.3:4.4,ne?5.7:6.0,ne?1.3:1.0,ne)});
+function church(ne){const wk=ne?'side':'lime',rise=ne?4.6:2.0,wins={'-1':[2.0,-11.5],'1':[3.7]};
+ const zE=ne?F:F-5.5;[-1,1].forEach(s=>{part(s<0?(ne?'Clapboard siding over the adobe':'Adobe walls, lime-washed'):null,[s,0,0]);const x=s*(X-C.t/2);B(C.t+.35,.45,zE+F+.35,'stone',x,0,(zE-F)/2);wallZ(x,-F,zE,C.H,C.t,wk,wins[s],ne?2.3:4.4,ne?5.7:6.0,ne?1.3:1.0,ne)});
  part('Sanctuary wall',[0,0,-1]);GW(gshape(C.W,C.H,rise),C.t,wk,0,0,-F+C.t/2);B(C.W+.35,.45,C.t+.35,'stone',0,0,-F+C.t/2);
+ part('Sacristy behind the altar',[0,.3,-.6]);GW(gshape(C.W-2*C.t,C.H,rise*(C.W-2*C.t)/C.W),.9,wk,0,0,ZA-.45);B(.12,2.4,1.1,'plank',-X-.05,0,-20);B(.14,.2,1.5,'wood',-X-.07,2.4,-20);
  part(ne?'Façade with arched windows':null,[0,.12,ne?1.1:.55]);
  GW(gshape(C.W,C.H,rise,[[0,ne?2.2:2.4,ne?3.9:4.6]],ne?[archH(-3,2.3,1.1,3.6),archH(3,2.3,1.1,3.6),circH(0,C.H+rise*.42,.8)]:[circH(0,C.H+rise*.42,.55)]),C.t,wk,0,0,zE-C.t/2);
  [-1,1].forEach(s=>B(1.12,ne?3.0:3.4,.14,'plank',s*.57,0,zE-C.t/2));
@@ -1328,36 +1332,36 @@ function porch(today){const D=6,zf=F,Hl=4.9,rise=2.0,bx=[-2.5,0,2.5],xs=X-.5,zs=
  part(today?'Five bells, rung by hand':'Five bells, cast in Lima in 1818',[0,.95,2.4]);
  const hang=(x,z)=>{B(1.0,.18,.3,'wood',x,6.75,z);CY(.04,.25,'dark',x,6.5,z,6);put(BELL,'bronze',x,6.5-1.05*.55,z,0,.55,.55,.55)};bx.forEach(x=>hang(x,zf));[-1.2,1.2].forEach(z=>hang(xs,zs+z));
  }
-function convento(ne,corr,today){const L2=46,cx=-X-L2/2-.15,zc=12,H2=6.6,zfr=16,k=ne?'side':'lime';
- part(ne?'Convento, clapboarded':'Convento: the friars\' house',[-.25,0,-.3]);B(L2,H2,8,k,cx,0,zc);B(L2+.3,.4,8.3,'stone',cx,0,zc);if(today){B(.12,2.4,1.3,'plank',-X-.12,0,13.4);B(.12,.2,1.7,'wood',-X-.14,2.4,13.4);B(.12,.9,.8,'dark',-X-.12,4.3,13.4)}
- for(let i=0;i<10;i++){const x=cx-L2/2+2.6+i*4.6;if(i%2){B(1.0,1.3,.1,'dark',x,2.3,zfr+.05);if(ne){B(1.3,.14,.16,'white',x,3.6,zfr+.08);B(1.3,.14,.16,'white',x,2.15,zfr+.08)}else{B(1.5,.18,.16,'wood',x,3.6,zfr+.08);[-.3,0,.3].forEach(dx=>CY(.04,1.3,'wood',x+dx,2.3,zfr+.16,6))}}
+function convento(ne,corr,today){const cx=-X-L2/2-.15,zc=8,H2=6.6,zfr=16,k=ne?'side':'lime',sp=(L2-5.2)/9,cs=(L2-3.2)/10;
+ part(ne?'Convento, clapboarded':'Convento: the friars\' house',[-.25,0,-.3]);B(L2,H2,16,k,cx,0,zc);B(L2+.3,.4,16.3,'stone',cx,0,zc);if(today){B(.12,2.4,1.3,'plank',-X-.12,0,13.4);B(.12,.2,1.7,'wood',-X-.14,2.4,13.4);B(.12,.9,.8,'dark',-X-.12,4.3,13.4)}
+ for(let i=0;i<10;i++){const x=cx-L2/2+2.6+i*sp;if(i%2){B(1.0,1.3,.1,'dark',x,2.3,zfr+.05);if(ne){B(1.3,.14,.16,'white',x,3.6,zfr+.08);B(1.3,.14,.16,'white',x,2.15,zfr+.08)}else{B(1.5,.18,.16,'wood',x,3.6,zfr+.08);[-.3,0,.3].forEach(dx=>CY(.04,1.3,'wood',x+dx,2.3,zfr+.16,6))}}
   else{B(1.3,2.6,.12,'plank',x,0,zfr+.06);B(1.7,.2,.16,'wood',x,2.6,zfr+.08)}}
- const p=part(null,[0,1,0]);roof({cx,cz:zc,y:H2,span:8,rise:2.2,len:L2+.6,ry:PI/2,kind:ne?'shingle':'tile',pt:p,pd:p,pr:p});
- if(corr){part(today?'Corredor, closed in beside the church':'Corredor: eleven round columns, square openings',[0,.15,1.25]);const zc2=19.4,nc=today?4:0;B(45.6,.25,3.9,'floor',cx,0,17.95);
-  if(today){const x0=-X-.4,x1=-X-1.6-(nc-1)*4.3-2.15,w=x0-x1,xm=(x0+x1)/2,at=d=>w/2-d;
+ const p=part(null,[0,1,0]);roof({cx,cz:zc,y:H2,span:16,rise:2.4,len:L2+.6,ry:PI/2,kind:ne?'shingle':'tile',pt:p,pd:p,pr:p});
+ if(corr){part(today?'Corredor, closed in beside the church':'Corredor: eleven round columns, square openings',[0,.15,1.25]);const zc2=19.4,nc=today?4:0;B(L2-.4,.25,3.9,'floor',cx,0,17.95);
+  if(today){const x0=-X-.4,x1=-X-1.6-(nc-1)*cs-cs/2,w=x0-x1,xm=(x0+x1)/2,at=d=>w/2-d;
    GW(gshape(w,5.46,0,[],[archH(at(4.6),1.4,1.1,2),rectH(at(11),1,.9,2.3),rectH(at(13.2),1,.9,2.3)]),.6,'lime',xm,0,zc2);B(w,1.1,.66,'stone',xm,0,zc2);
    B(1.1,2,.1,'dark',xm+at(4.6),1.4,zc2-.22);[-.28,0,.28].forEach(o=>CY(.04,1.7,'wood',xm+at(4.6)+o,1.45,zc2+.12,6));[11,13.2].forEach(d=>B(.9,2.3,.1,'dark',xm+at(d),1,zc2-.22));
    const el=zc2+.3-zfr,ze=zfr+el/2,xe=-X-.45,sh=new T.Shape();sh.moveTo(-el/2,0);sh.lineTo(el/2,0);sh.lineTo(el/2,H2);sh.lineTo(-el/2,5.88);sh.lineTo(-el/2,0);
    [p=>arch(p,0,1.4,1.1,2),rectH(0,3.75,.6,.6)].forEach(f=>{const h=new T.Path();f(h);sh.holes.push(h)});GW(sh,.6,'lime',xe,0,ze,PI/2);B(.66,1.1,el,'stone',xe,0,ze);
    B(.1,2,1.1,'dark',xe-.22,1.4,ze);B(.1,.6,.6,'dark',xe-.22,3.75,ze);[-.28,0,.28].forEach(o=>CY(.04,1.7,'wood',xe+.12,1.45,ze+o,6))}
-  for(let i=nc;i<11;i++){const x=-X-1.6-i*4.3;B(.95,.55,.95,'lime',x,.25,zc2);CY(.34,4.4,'lime',x,.8,zc2,14,.88);B(.85,.26,.85,'lime',x,5.2,zc2);
-   if(i<10&&i!==5){const xm=x-2.15;B(3.3,.14,.22,'wood',xm,1.15,zc2);B(3.3,.12,.22,'wood',xm,.5,zc2);for(let b=-1.2;b<=1.25;b+=.48)CY(.06,.55,'wood',xm+b,.6,zc2,6)}}
-  B(45.2,.42,.55,'wood',cx+.4,5.46,zc2);
-  const p2=part(null,[0,1.05,.8]);shed({x0:-X-47.6,x1:-X-.4,zH:zfr,yH:H2,zL:zc2+.3,yL:5.88,pt:p2,pd:p2})}}
+  for(let i=nc;i<11;i++){const x=-X-1.6-i*cs;B(.95,.55,.95,'lime',x,.25,zc2);CY(.34,4.4,'lime',x,.8,zc2,14,.88);B(.85,.26,.85,'lime',x,5.2,zc2);
+   if(i<10&&i!==5){const xm=x-cs/2;B(cs-1,.14,.22,'wood',xm,1.15,zc2);B(cs-1,.12,.22,'wood',xm,.5,zc2);for(let b=-1.2;b<=1.25;b+=.48)CY(.06,.55,'wood',xm+b,.6,zc2,6)}}
+  B(L2-.8,.42,.55,'wood',cx+.4,5.46,zc2);
+  const p2=part(null,[0,1.05,.8]);shed({x0:-X-L2-1.6,x1:-X-.4,zH:zfr,yH:H2,zL:zc2+.3,yL:5.88,pt:p2,pd:p2})}}
 function arbor(x0,z0,x1,z1,skip){const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/2.2),dx=(x1-x0)/L,dz=(z1-z0)/L,px=-dz,pz=dx;
  for(let i=0;i<=n;i++){const t=i/n*L,x=x0+dx*t,z=z0+dz*t;if(skip&&skip(x,z))continue;[-1,1].forEach(s=>CY(.09,2.5,'wood',x+px*s*1.1,0,z+pz*s*1.1,6));
   for(let k=-1;k<=1;k++)B(.07,.07,2.5,'wood',x+dx*k*.7,2.5,z+dz*k*.7,Math.atan2(dx,dz)+PI/2);if(i<n)put(ICO,'leaf',x+dx*1.1,2.8,z+dz*1.1,rnd()*3,1.5,.42,1.5)}
  [-1,1].forEach(s=>put(UB,'wood',(x0+x1)/2+px*s*1.1,2.55,(z0+z1)/2+pz*s*1.1,Math.atan2(dx,dz),.12,.12,L))}
 function fountain(fx,fz){CY(2,.7,'stone',fx,0,fz,8);CY(1.75,.6,'water',fx,.12,fz,8);CY(.26,1.5,'stone',fx,0,fz,8);CY(.85,.22,'stone',fx,1.5,fz,8)}
-function backWalk(ne,today){const xw=-X-46.15,xe=-X-.2,x0=xw+8.4,x1=xe-.5,zw=8,zp=5.7,n=Math.round((x1-x0)/4.2),bay=(x1-x0)/n;
+function backWalk(ne,today){const xw=CXW,xe=-X-.2,x0=today?xw+.6:xw+8.4,x1=xe-.5,zw=0,zp=-2.3,n=Math.round((x1-x0)/4.2),bay=(x1-x0)/n;
  const p=part(today?'Corridors around the garden':ne?'Porch on the patio side':'Corridor on the patio side',[0,.15,-.5]);
  for(let i=0;i<=n;i++){const x=x0+i*bay;if(today){B(.75,2.9,.75,'adobe',x,0,zp);B(.95,.18,.95,'wood',x,2.9,zp)}else if(ne)B(.24,3,.24,'wood',x,0,zp);else{CY(.28,2.9,'lime',x,0,zp,12);B(.7,.2,.7,'lime',x,2.9,zp)}}
  if(ne)for(let i=0;i<n;i++){const x=x0+(i+.5)*bay;B(bay-.3,.1,.08,'wood',x,1,zp);B(bay-.3,.08,.08,'wood',x,.3,zp)}
  B(x1-x0+.6,.3,.35,'wood',(x0+x1)/2,ne?3:3.1,zp);B(x1-x0+.4,.08,zw-zp+.4,today?'floor':'stone',(x0+x1)/2,0,(zw+zp)/2);
  if(ne){const a=Math.atan2(1.1,2.7);put(UB,'wood',(x0+x1)/2,3.8,(zw+zp-.3)/2,0,x1-x0+.8,.14,Math.hypot(2.7,1.1),-a)}
  else shed({x0:x0-.4,x1:x1+.4,zH:zw,yH:4.5,zL:zp-.3,yL:3.35,pt:p,pd:p});
- if(today){const fx=xw+8.05;for(let z=-19.6;z<5;z+=4.4)B(.75,2.9,.75,'adobe',fx+2.2,0,z);B(.35,.3,27,'wood',fx+2.2,3.05,-7.3)}}
-function quad(){const xw=-X-46.15,xe=-X-.2;
+ if(today){for(let z=-17.6;z<-2;z+=4.4)B(.75,2.9,.75,'adobe',-66.9,0,z);B(.35,.3,16,'wood',-66.9,3.05,-10.2);B(2.2,.08,16,'floor',-68.1,0,-10.2)}}
+function quad(){const xw=CXW,xe=-X-.2;
  part('Workshops and storehouses',[-1,0,0]);B(8,4.4,32,'lime',xw+4,0,-8);for(let z=-20;z<6;z+=4.2){B(1.2,2.4,.12,'plank',xw+8.06,0,z,PI/2)}
  let p=part(null,[-1,.5,0]);roof({cx:xw+4,cz:-8,y:4.4,span:8,rise:2,len:32.6,pt:p,pd:p,pr:p});
  const bl=xe-(xw+8),bc=(xe+xw+8)/2;
@@ -1369,26 +1373,33 @@ function quad(){const xw=-X-46.15,xe=-X-.2;
  arbor(fx,4.8,fx,-11.5,(x,z)=>Math.abs(z-fz)<2.6);arbor(xw+13,fz,xe-1.5,fz,(x,z)=>Math.abs(x-fx)<2.6);
  B(3.4,.7,3.4,'adobe',-37,0,-10);put(HEMI,'adobe',-37,.7,-10,0,1.55,1.5,1.55);B(.7,.6,.12,'dark',-37,.75,-8.35);
  const cx=-12,cz=-9.5;B(2.2,.18,3.4,'plank',cx,1.1,cz);[-1,1].forEach(s=>{put(cyl(18),'plank',cx+s*1.25,.95,cz,0,.95,.26,.95,0,PI/2);B(.12,.5,3.4,'wood',cx+s*1.05,1.28,cz)});B(.16,.16,4,'wood',cx,.95,cz+3.5);HC(.08,2.6,'wood',cx,.95,cz-.2,false)}
-function gardenWall(){const xw=-X-46.15,xe=-X-.2;part('Walled garden with grape arbors',[0,.15,-.3]);
+function gardenWall(){const xw=CXW,xe=-X-.2;part('Walled garden with grape arbors',[0,.15,-.3]);
  B(.7,2.3,32,'lime',xw+.35,0,-8);B(xe-xw,2.3,.7,'lime',(xe+xw)/2,0,-23.65);arbor(-24,4.8,-24,-21);arbor(xw+3,-4,xe-2,-4,(x,z)=>Math.abs(x+24)<2.6)}
-function courtyardToday(){const xw=-X-46.15,xe=-X-.2,H2=8.2,fx=xw+8.05;
- part(null,[-1,0,0]);B(8,H2,30,'lime',xw+4,0,-7);B(8.3,.4,30.3,'stone',xw+4,0,-7);
- for(let z=-19;z<7;z+=4.4){B(1,1.4,.1,'dark',fx,5.3,z,PI/2);B(1.15,.14,.18,'wood',fx+.05,6.75,z,PI/2)}
- [-14.6,-1.4].forEach(z=>B(1.3,2.6,.12,'plank',fx,0,z,PI/2));GW(gshape(2.4,3.2,0,[[0,1.9,2.9]]),.3,'lime',fx+.1,0,-8,PI/2);
- const p=part(null,[-1,.5,0]);roof({cx:xw+4,cz:-7,y:H2,span:8,rise:2,len:30.5,pt:p,pd:p,pr:p});
- {part(null,[-1,.3,0]);put(UB,'tile',fx+1.15,3.95,-7,0,2.5,.3,29.5,0,-.38);put(UB,'wood',fx+1.1,3.72,-7,0,2.4,.12,29.3,0,-.38);for(let z=-21;z<8;z+=1.1)put(UB,'wood',fx+1.1,3.6,z,0,2.3,.14,.14,0,-.38)}
- part('Courtyard garden on the old patio',[0,.2,.2]);B(xe-xw-9,.06,19,'leaf',(xe+xw+8)/2,0,-2.5);
- {const fx2=xw+16,fz=0;CY(2.4,.75,'stone',fx2,0,fz,16);CY(2.1,.66,'water',fx2,.12,fz,16);CY(.3,1.7,'stone',fx2,0,fz,8);CY(.9,.2,'stone',fx2,1.6,fz,12);CY(.5,.15,'stone',fx2,2.2,fz,10)}
- arbor(-24,4.8,-24,-11,(x,z)=>Math.abs(z+4)<2.6);[[-15,0],[-12,-9],[-30,4]].forEach(([x,z])=>tree(x,z,.8));
- part(null);B(xe-xw-9,.05,10,'road',(xe+xw+8)/2,0,-17)}
+function courtyardToday(){const ly=LY;
+ part('Later wings on the west side',[-1,0,.25]);B(24.55,6.6,15.6,'lime',-66.2,0,12.3);B(24.85,.4,15.9,'stone',-66.2,0,12.3);
+ for(let i=0;i<4;i++)B(1,1.3,.1,'dark',-57.5-i*5.6,2.3,20.14);B(1.3,2.6,.12,'plank',-60.3,0,20.14);
+ let p=part(null,[-1,1,.25]);roof({cx:-66.2,cz:12.3,y:6.6,span:15.6,rise:3,len:25.1,ry:PI/2,pt:p,pd:p,pr:p});
+ part('Later wings on the west side',[-1,0,0]);LY=0;const hw=6.6+SE;B(8.5,hw,62,'lime',-74.25,0,-26.5);B(8.8,.4,62.3,'stone',-74.25,0,-26.5);
+ for(let z=-54.5;z<2;z+=5.2){B(.1,1.3,1,'dark',-78.52,SE+2.4,z);if(z<-34||z>-16||z<-54)B(.1,1.3,1,'dark',-69.98,SE+2.4,z)}
+ [[-24.4,12.4],[-47.4,10.8]].forEach(([z,l])=>{B(8,5+SE,l,'lime',-66,0,z);B(.1,1.3,1,'dark',-61.98,SE+2.2,z)});
+ p=part(null,[-1,1,0]);roof({cx:-74.25,cz:-26.5,y:hw,span:8.5,rise:2.2,len:62.6,pt:p,pd:p,pr:p});
+ [[-24.4,12.4],[-47.4,10.8]].forEach(([z,l])=>roof({cx:-66,cz:z,y:5+SE,span:l,rise:2,len:8.3,ry:PI/2,pt:p,pd:p,pr:p}));
+ part(null);B(55,.05,17,'road',-35,0,-45.5);LY=ly;
+ part('Courtyard garden on the old patio',[0,.2,.2]);B(53,.06,30,'leaf',-35.5,0,-18.6);B(12.5,.08,15,'floor',-60.5,0,-10.6);
+ {const fx2=-35,fz=-12;CY(2.4,.75,'stone',fx2,0,fz,16);CY(2.1,.66,'water',fx2,.12,fz,16);CY(.3,1.7,'stone',fx2,0,fz,8);CY(.9,.2,'stone',fx2,1.6,fz,12);CY(.5,.15,'stone',fx2,2.2,fz,10)}
+ CY(1.3,.6,'stone',-60,0,-11,12);CY(1.1,.5,'water',-60,.1,-11,12);
+ arbor(-22,-3.4,-22,-20);[[-14,-10],[-12,-22],[-44,-24],[-50,-8],[-30,-28]].forEach(([x,z])=>tree(x,z,.8))}
 function chumashHouses(){part('Adobe houses for Chumash families',[.6,0,-.5]);const ps=[];for(let i=0;i<6;i++){const x=17+i*6.2,z=-6;B(4.6,2.6,4,'adobe',x,0,z);B(.9,1.8,.1,'plank',x,0,z+2.02);ps.push(x)}
  ps.forEach(x=>roof({cx:x,cz:-6,y:2.6,span:4,rise:1.2,len:4.8,ry:PI/2,over:.5,pt:cur,pd:cur,pr:cur}))}
 function steeple(){part('Wooden belfry and spire',[0,1.7,.35]);const z=F-2.6,y0=C.H+1.4;
  B(3.6,5.2,3.6,'side',0,y0,z);B(4.1,.3,4.1,'white',0,y0+5.2,z);[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>B(.55,3,.55,'white',a*1.5,y0+5.5,z+b*1.5));
  for(let k=0;k<6;k++)[0,1,2,3].forEach(f=>{const ry=f*PI/2;B(2.4,.1,.14,'wood',Math.sin(ry)*1.55,y0+5.75+k*.46,z+Math.cos(ry)*1.55,ry)});
  B(4.1,.3,4.1,'white',0,y0+8.5,z);put(CONE4,'shingZ',0,y0+8.8+4.5,z,PI/4,3,9,3);B(.16,1.8,.16,'white',0,y0+17.8,z);B(.9,.16,.16,'white',0,y0+18.9,z)}
-function annex(){part('Second nave, 1893 (enlarged 1948)',[1.15,0,0]);const xc=X+10.2,zc=-F+6.2;B(20,7,9.6,'lime',xc,0,zc);B(20.3,.45,9.9,'stone',xc,0,zc);[-5,1,7].forEach(dx=>{B(1,1.6,.1,'dark',xc+dx,4.3,zc+4.82);B(1,1.6,.1,'dark',xc+dx,4.3,zc-4.82)});
- const p=part(null,[1.15,1,0]);roof({cx:xc,cz:zc,y:7,span:9.6,rise:2.3,len:20.6,ry:PI/2,pt:p,pd:p,pr:p})}
+function annex(){part('Second nave, 1893 (enlarged 1948)',[1.15,0,0]);const xc=X+10.2,zc=-F+11.4,w=13.8;B(20.4,7,w,'lime',xc,0,zc);B(20.7,.45,w+.3,'stone',xc,0,zc);[-5,1,7].forEach(dx=>{B(1,1.6,.1,'dark',xc+dx,4.3,zc+w/2+.02);B(1,1.6,.1,'dark',xc+dx,4.3,zc-w/2-.02)});
+ const p=part(null,[1.15,1,0]);roof({cx:xc,cz:zc,y:7,span:w,rise:3.0,len:21,ry:PI/2,pt:p,pd:p,pr:p})}
+function slRear(ne){part('Rooms behind the church',[0,0,-1]);const k=ne?'side':'lime',h=5.2+SE,cx=-1.4,cz=-41.7;B(12,h,12.6,k,cx,0,cz);B(12.3,.45,12.9,'stone',cx,0,cz);
+ [-4.4,1.6].forEach(z=>{B(.1,1.3,1,'dark',cx-6.02,SE+2.6,cz+z);B(.1,1.3,1,'dark',cx+6.02,SE+2.6,cz+z)});B(1.2,2.4,.1,'plank',cx+2,0,cz-6.32);
+ const p=part(null,[0,1,-1]);roof({cx,cz,y:h,span:12,rise:2.4,len:13.2,kind:ne?'shingle':'tile',pt:p,pd:p,pr:p})}
 const hz=(x,z)=>{const v=Math.sin(x*12.9898+z*78.233)*43758.5453;return v-Math.floor(v)};
 function tree(x,z,s=1,k='leaf'){CY(.28*s,3.2*s,'bark',x,0,z,7,.7);[[0,4.4,0,2.3],[1.3,3.8,.6,1.7],[-1.2,3.9,-.5,1.8],[.3,5.4,-.8,1.6],[-.4,4.2,1.2,1.5]].forEach(([dx,dy,dz,r])=>put(ICO,k,x+dx*s,dy*s,z+dz*s,hz(x+dx,z+dz)*3,r*s,r*s*.85,r*s))}
 function strip(f,x0,x1,w,k,y=.03){const sh=new T.Shape(),N=40,pts=[];for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;pts.push([x,f(x)])}pts.forEach(([x,z],i)=>i?sh.lineTo(x,-(z-w/2)):sh.moveTo(x,-(z-w/2)));[...pts].reverse().forEach(([x,z])=>sh.lineTo(x,-(z+w/2)));const g=new T.ShapeGeometry(sh);g.rotateX(-PI/2);put(g,k,0,y,0);g.dispose();return pts}
@@ -1415,7 +1426,7 @@ function e1772(){land('Native trail, later the Camino Real');
  [[30,-1],[31.6,-1.4],[30.8,.4]].forEach(([x,z])=>put(SPH,'stone',x,.1,z,0,.3,.2,.3));CY(.9,.05,'dark',30.8,0,-.6,10);
  [-1,1].forEach(s=>[-1,1].forEach(t=>CY(.13,2.6,'pole',20+s*2,0,18+t*1.5,6)));B(4.6,.22,3.6,'thatchX',20,2.6,18);
  part(null);[[-36,-22,1.2],[-40,4,1],[20,-28,1.1],[48,-20,1],[-34,24,1.1]].forEach(([x,z,s])=>tree(x,z,s))}
-const SE=2.0,SZ=-7.6,PX0=-55.6,PXC=X+10,PZ0=-27.5,PZ1=20.2,AX1=X+21.5,AZ1=-F+11.6+SZ,E1=.6;let PADA=false,ST={x0:-3,x1:3,top:PZ1};
+const SE=2.0,SZ=11.4-F,PXC=X+10,PZ0=-36.3,PZ1=20.2,AX1=X+21.5,AZ1=-16.5,E1=.6,L2=48.6,CXW=-X-L2-.15;let PX0=-58,PADA=false,ST={x0:-3,x1:3,top:PZ1};
 function onPad(x,z){return (x>PX0&&x<PXC&&z>PZ0&&z<PZ1&&!(x>ST.x0&&x<ST.x1&&z>ST.top))||(PADA&&x>=PXC&&x<AX1&&z>PZ0&&z<AZ1)}
 function slTrees(list){part(null);list.forEach(([x,z,s])=>{LY=onPad(x,z)?SE:0;tree(x,z,s)});LY=0}
 function slStair(y0,y1,z0,z1,x0,x1,n,k){const r=(y1-y0)/n,run=(z1-z0)/n;for(let i=0;i<n;i++)B(x1-x0,y1-i*r,run,k,(x0+x1)/2,0,z0+i*run+run/2)}
@@ -1423,7 +1434,7 @@ function slBlock(x0,x1,z0,z1,k){B(x1-x0,SE,z1-z0,k,(x0+x1)/2,0,(z0+z1)/2)}
 function slRail(x0,x1,z){const L=x1-x0,n=Math.max(2,Math.round(L/.38));B(L,.14,.42,'white',(x0+x1)/2,SE,z);B(L,.14,.42,'white',(x0+x1)/2,SE+.95,z);
  for(let i=0;i<=n;i++){const x=x0+L*i/n;if(i%6===0||i===n)B(.34,.95,.34,'white',x,SE,z);else CY(.07,.81,'white',x,SE+.14,z,6,.8)}}
 function slLamp(x,z){CY(.07,2.5,'dark',x,SE+.95,z,6);B(.34,.42,.34,'dark',x,SE+3.45,z);B(.24,.3,.24,'white',x,SE+3.5,z)}
-function slPad(st){LY=0;LZ=0;PADA=st==='today';const k=st==='today'?'stone':'adobe';
+function slPad(st){LY=0;LZ=0;PADA=st==='today';PX0=PADA?-80.5:CXW-2.2;const k=st==='today'?'stone':'adobe';
  ST=st==='earth'?{x0:-3.5,x1:3.5,n:5,run:.5,k:'adobe'}:{x0:-1.55,x1:4.35,n:st==='today'?10:8,run:st==='today'?.36:.4,k:'stone'};ST.top=PZ1-ST.n*ST.run;
  part(st==='today'?'Terrace above Mission Plaza':st==='town'?'Raised terrace, stone wall and railing':null,[0,-.15,.35]);
  slBlock(PX0,ST.x0,PZ0,PZ1,k);slBlock(ST.x0,ST.x1,PZ0,ST.top,k);slBlock(ST.x1,PXC,PZ0,PZ1,k);if(PADA)slBlock(PXC,AX1,PZ0,AZ1,k);
@@ -1438,9 +1449,9 @@ function slPad(st){LY=0;LZ=0;PADA=st==='today';const k=st==='today'?'stone':'ado
   B(28.5,1.0,2.4,'stone',-28.25,0,ZL+1.2);[-38,-33,-26,-20].forEach(x=>put(ICO,'leaf',x,1.5,ZL+1.2,rnd()*3,1.2,.6,1))}
  else{slStair(0,SE,ST.top,PZ1,ST.x0,ST.x1,ST.n,ST.k);
   if(st==='town'){slRail(-X-.2,ST.x0,PZ1-.21);slRail(ST.x1,PXC,PZ1-.21);slLamp(ST.x0-.2,PZ1-.3);slLamp(ST.x1+.2,PZ1-.3)}}}
-function e1820(){land('El Camino Real');slPad('earth');LY=SE;LZ=SZ;church(false);porch(false);LZ=0;convento(false,true);quad();backWalk(false,false);LY=0;chumashHouses();slTrees([[-34,26],[-26,27],[22,14],[30,18],[46,10]].map(([x,z])=>[x,z,.85]))}
-function e1880(){land('Monterey Street');slPad('town');LY=SE;LZ=SZ;church(true);steeple();LZ=0;convento(true,false);gardenWall();backWalk(true,false);LY=0;slTrees([[22,10,1.3],[-30,26,1.2],[30,20,1.1],[-50,-6,1.2],[-18,-12,1.1]])}
-function eToday(){land(null,true);slPad('today');LY=SE;LZ=SZ;church(false);porch(true);annex();LZ=0;convento(false,true,true);courtyardToday();backWalk(false,true);LY=0;slTrees([[24,12,1.1],[-34,30,1],[-14,31,.9],[8,40,1.1],[40,8,1]])}
+function e1820(){land('El Camino Real');slPad('earth');LY=SE;LZ=SZ;church(false);porch(false);LZ=0;convento(false,true);LZ=-8;quad();LZ=0;backWalk(false,false);LY=0;slRear(false);chumashHouses();slTrees([[-34,26],[-26,27],[22,14],[30,18],[46,10]].map(([x,z])=>[x,z,.85]))}
+function e1880(){land('Monterey Street');slPad('town');LY=SE;LZ=SZ;church(true);steeple();LZ=0;convento(true,false);LZ=-8;gardenWall();LZ=0;backWalk(true,false);LY=0;slRear(true);slTrees([[22,10,1.3],[-30,26,1.2],[30,20,1.1],[-50,-6,1.2],[-18,-12,1.1]])}
+function eToday(){land(null,true);slPad('today');LY=SE;LZ=SZ;church(false);porch(true);annex();LZ=0;convento(false,true,true);courtyardToday();backWalk(false,true);LY=0;slRear(false);slTrees([[24,12,1.1],[-34,30,1],[-14,31,.9],[8,40,1.1],[40,8,1]])}
 // ---- San Diego de Alcalá
 const SD={L:44,W:10.6,H:8.6,t:1.6},SX=SD.W/2,SF=SD.L/2;
 const sdq={xw:-SX-45.8,xe:-SX-11.8,zs:SF-2,zn:SF-38,h:4.8},sdc={x:-SX-3.3,z:SF-.9};
@@ -2215,9 +2226,9 @@ function siToday(){siLand([['Mission Drive (Highway 246)',x=>30,-150,110,7]]);si
 // ---- La Purisima
 // The linear mission (rebuilt 1813-18 at La Cañada de los Berros): church, shops and quarters, and the padres'
 // residence stand in one row along the foot of the hills. Local frame: +x runs NE along the row, +z faces SE
-// toward the valley. Sizes from the NRHP nomination: church 140 x 30 ft, shops 323 x 22 ft with a 56-ft wing,
+// toward the valley. Sizes from the NRHP nomination (church 140 x 30 ft; satellite and OSM show it about 50 m long with its sacristy end), shops 323 x 22 ft with a 56-ft wing,
 // residence 318 x 65 ft with 20 square columns; layout from the satellite view.
-const LPC={x0:-41,x1:0,W:4.4,H:6.2,rise:2.4,t:1.3},LPS={x0:1.5,x1:96.5,zb:-4.4,zf:2.1},LPR={x0:100,x1:193.5,zb:-6,zf:10,zc:13};
+const LPC={x0:-50,x1:0,W:4.4,H:6.2,rise:2.4,t:1.3},LPS={x0:1.5,x1:103,zb:-4.4,zf:2.1},LPR={x0:109,x1:203,zb:-6,zf:10,zc:13};
 function lpLand(roads){part(null);const g=new T.CircleGeometry(170,110);g.rotateX(-PI/2);put(g,'groundL',58,0,10);g.dispose();
 
  (roads||[]).forEach(([label,f,a,b,w])=>{part(label);strip(f,a,b,w,'road')})}
@@ -2230,8 +2241,8 @@ function lpChurch(st){const{x0,x1,W,H,rise,t}=LPC,k='lime',L=x1-x0,cx=(x0+x1)/2,
  B(L,H,t,k,cx,0,W-t/2);B(L,H,t,k,cx,0,-W+t/2);GW(gshape(2*W,H,rise),t,k,x0+t/2,0,0,PI/2);GW(gshape(2*W,H,rise),t,k,x1-t/2,0,0,PI/2);
 // SE side (photos): two small arched doors with pink surrounds, each with a small window straight above it,
  // and more small windows high up, about 7 units apart; windows on the NW side and two in the SW end wall
- [x0+4.2,x0+24.4].forEach(x=>{const s=new T.Shape();arch(s,0,0,1.6,2.6);GW(s,.12,'plank',x,0,W+.02);const f=new T.Shape();arch(f,0,0,2.2,2.9);f.holes.push((()=>{const h=new T.Path();arch(h,0,0,1.6,2.6);return h})());GW(f,.08,'rose',x,0,W+.05)});
- const wx=[4.2,11.2,18.4,24.4,31,37.5].map(d=>x0+d);wx.forEach(x=>{lpWinZ(x,3.6,W+.02);lpWinZ(x,3.6,-W-.02)});[-3,-.45].forEach(z=>lpWinZ(x0-.02,3.4,z,PI/2));
+ [x0+5.1,x0+29.8].forEach(x=>{const s=new T.Shape();arch(s,0,0,1.6,2.6);GW(s,.12,'plank',x,0,W+.02);const f=new T.Shape();arch(f,0,0,2.2,2.9);f.holes.push((()=>{const h=new T.Path();arch(h,0,0,1.6,2.6);return h})());GW(f,.08,'rose',x,0,W+.05)});
+ const wx=[5.1,13.7,22.4,29.8,37.8,45.7].map(d=>x0+d);wx.forEach(x=>{lpWinZ(x,3.6,W+.02);lpWinZ(x,3.6,-W-.02)});[-3,-.45].forEach(z=>lpWinZ(x0-.02,3.4,z,PI/2));
  lpDado(x0,x1,W+.04);lpDado(x0,x1,-W-.04);
  const p=part(null,[0,.5,.4]);roof({cx,cz:0,y:H,span:2*W,rise,len:L+.8,ry:PI/2,pt:p,pd:p,pr:p,ts:1.3});
  part('Sacristy',[.6,0,-.6]);B(6,4.4,4.6,k,x1-4,0,-W-2.3);const q=part(null,[.6,.5,-.6]);roof({cx:x1-4,cz:-W-2.3,y:4.4,span:4.6,rise:1.2,len:6.6,ry:PI/2,pt:q,pd:q,pr:q,over:.5})}
@@ -2274,8 +2285,8 @@ function lpShops(st){const{x0,x1,zb,zf}=LPS,k='lime',L=x1-x0,cx=(x0+x1)/2,ruin=s
  const p=part(null,[0,.5,.6]);roof({cx,cz:(zb+zf)/2,y:H,span:zf-zb,rise:1.6,len:L+.6,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(x0+wx1)/2,cz:(zf+wz1)/2+.3,y:H,span:wx1-x0,rise:1.6,len:wz1-zf+.6,pt:p,pd:p,pr:p,ts:1.2});
  part('Corridors',[0,.2,.8]);for(let x=wx1+.4;x<=x1;x+=4.6){B(.45,3.3,.45,'wood',x,0,zf+2.4);B(.45,3.3,.45,'wood',x,0,zb-2.4)}
  shed({x0:wx1,x1,zH:zf,yH:H,zL:zf+2.7,yL:3.3,pt:cur,pd:cur,ts:1.2});shed({x0,x1,zH:zb,yH:H,zL:zb-2.7,yL:3.3,pt:cur,pd:cur,ts:1.2});
- part('Workshop courtyards',[0,0,-1]);const cz0=zb-2.7,cz1=cz0-19;[[x0+10,x0+50],[x0+50,x0+88]].forEach(([a,b])=>{B(b-a,2.2,.45,'rose',(a+b)/2,0,cz1);B(.45,2.2,cz0-cz1,'rose',a,0,(cz0+cz1)/2);B(.45,2.2,cz0-cz1,'rose',b,0,(cz0+cz1)/2)});
- [[x0+18,cz1+4],[x0+28,cz1+4],[x0+60,cz1+4]].forEach(([x,z])=>{put(HEMI,'adobe',x,0,z,0,1.6,1.4,1.6);B(.7,.7,.1,'dark',x,0,z+1.55)});CY(1.6,.6,'stone',x0+40,0,cz1+9,14);CY(.5,1.2,'stone',x0+40,.6,cz1+9,10);B(4,1,2,'stone',x0+75,0,cz1+5)}
+ part('Workshop courtyards',[0,0,-1]);const cz0=zb-2.7,cz1=cz0-19;[[x0+7,x0+61],[x0+62,x0+97]].forEach(([a,b])=>{B(b-a,2.2,.45,'rose',(a+b)/2,0,cz1);B(.45,2.2,cz0-cz1,'rose',a,0,(cz0+cz1)/2);B(.45,2.2,cz0-cz1,'rose',b,0,(cz0+cz1)/2)});
+ [[x0+18,cz1+4],[x0+28,cz1+4],[x0+70,cz1+4]].forEach(([x,z])=>{put(HEMI,'adobe',x,0,z,0,1.6,1.4,1.6);B(.7,.7,.1,'dark',x,0,z+1.55)});CY(1.6,.6,'stone',x0+40,0,cz1+9,14);CY(.5,1.2,'stone',x0+40,.6,cz1+9,10);B(4,1,2,'stone',x0+80,0,cz1+5)}
 function lpResidence(st){const{x0,x1,zb,zf,zc}=LPR,k='lime',L=x1-x0,cx=(x0+x1)/2,H=6,ruin=st==='1890';
  part(ruin?'Padres’ residence, falling in':'Padres’ residence, 1815',[0,0,.6]);
  B(L,ruin?5.2:H,zf-zb,k,cx,0,(zb+zf)/2);if(!ruin){lpDado(x0,x1,zf+.04);lpDado(x0,x1,zb-.04)}
@@ -3405,7 +3416,7 @@ function son1832(){snLand('1832');snWood('1832');snConvento('1832');snChurch32()
 function son1890(){snLand('1890');snChapel('1890');snConvento('1890');snTown('1890')}
 function sonToday(){snLand('today');snChapel('today');snConvento('today');snCourt();snTown('today');
  part(null);[[-8,4,.8],[-6,-14,.9],[46,4,.7]].forEach(([x,z,s])=>tree(x,z,s));B(SN.W+2,.05,4,'leaf',0,0,2.4)}
-const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],sg:[sg1776,sg1830,sg1890,sgToday],smi:[smi1797,smi1820,smi1890,smiToday],si:[si1804,si1820,si1890,siToday],lp:[lp1787,lp1820,lp1890,lpToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],scl:[scl1777,scl1820,scl1890,sclToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday]};
+const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],sg:[sg1776,sg1830,sg1890,sgToday],smi:[smi1797,smi1820,smi1890,smiToday],si:[si1804,si1820,si1890,siToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],scl:[scl1777,scl1820,scl1890,sclToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],lp:[lp1787,lp1820,lp1890,lpToday]};
 // ---- assemble
 function finish(){parts.forEach(p=>{const g=new T.Group();p.fm=new Map();p.g.forEach((arr,M)=>{let geo=null;if(BGU&&arr.length>1){try{geo=BGU.mergeBufferGeometries(arr,false)}catch(e){geo=null}}
   const add=gg=>{const me=new T.Mesh(gg,M);me.castShadow=M.userData.fade?false:true;me.receiveShadow=true;g.add(me);let fl=p.fm.get(M);if(!fl)p.fm.set(M,fl=[]);fl.push(me);if(M.ink){const l=new T.LineSegments(new T.EdgesGeometry(gg,26),EDGE);g.add(l);fl.push(l)}};
