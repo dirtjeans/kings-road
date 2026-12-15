@@ -541,11 +541,21 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 #sources{border-top:1px solid var(--rule);font-size:15px}
 #sources ul{columns:2 320px;padding-left:1.1em;margin:.6em 0}
 #sources li{break-inside:avoid;margin-bottom:6px}
+#srcd>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+#srcd>summary::-webkit-details-marker{display:none}
+#srcd>summary h3{margin:0}
+#srcd .sx{color:var(--red);font-size:15px;text-decoration:underline 1px color-mix(in srgb,var(--red) 40%,transparent);text-underline-offset:3px}
+#srcd .sx::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.45em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.2em) rotate(45deg);transition:transform .2s}
+#srcd[open] .sx::after{transform:translateY(.05em) rotate(-135deg)}
+#srcd .sc,#srcd[open] .so{display:none}#srcd[open] .sc{display:inline}
+#srcd>summary:hover .sx{text-decoration-color:currentColor}
+#srcd>summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+#srcd[open]>summary{margin-bottom:.4em}
 #sources .end{font-family:var(--disp);font-size:24px;text-align:center;margin-top:28px;color:var(--ink2)}
 </style>
 <footer class="band" id="sources">
  <div class="wrap">
-  <h3>Sources</h3>
+  <details id="srcd"><summary><h3>Sources</h3><span class="sx"><span class="so">Show all 202 sources</span><span class="sc">Hide the list</span></span></summary>
   <p class="note">Photographs in the story of the road and of the missions today come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>. Each one names its photographer and license beneath it.</p>
   <ul>
    <li><a href="https://pbssocal.org/shows/lost-la/how-el-camino-real-californias-royal-road-was-invented">How El Camino Real, California's "Royal Road," Was Invented</a> — PBS SoCal, Lost LA</li>
@@ -751,9 +761,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
    <li><a href="https://winehistoryproject.org/pioneer-sonoma-plaza-wine-scene/">The pioneer Sonoma Plaza wine scene</a> — Wine History Project</li>
    <li><a href="https://www.hmdb.org/Marker.asp?Marker=15273">Mission San Francisco Solano</a> — Historical Marker Database</li>
 </ul>
+  </details>
   <p class="end">Finis</p>
  </div>
 </footer>
+<script>(()=>{const d=document.getElementById('srcd');const op=()=>{if(location.hash==='#sources')d.open=true};addEventListener('hashchange',op);op();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#sources"]');if(a)d.open=true},true)})()</script>
 
 <script>
 {
@@ -3444,7 +3457,7 @@ function makeMorph(old){const t0=performance.now(),A=old.userData.prims,Bp=root.
  ox.forEach(l=>l.forEach(x=>{const o=x.o;if(!o.isInstancedMesh)return;sinkG.add(o);const it={d0:rnd()*.4,dur:.5,f:e=>{o.scale.y=Math.max(.001,1-e);o.visible=e<.999}};it.f(0);items.push(it)}));
  const M0={t:0,items,mgs,hid,sinkG,end:Math.max(0,...items.map(it=>it.d0+it.dur))+.05};if(window.krMoDebug){window.krMoPairs=[];kind.forEach((k,j)=>{const b=Bp[j],a=src[j]>=0?A[src[j]]:null;window.krMoPairs.push([k,b.M.name,b.pi,parts[b.pi].label,bkey(b.b),a?bkey(a.b):''])});window.krMoGone=[];A.forEach((a,i)=>{if(!used[i])window.krMoGone.push([a.M.name,a.pi,bkey(a.b)])})}window.krMoStats={same:0,lerp:0,fit:0,add:0,gone:0,ms:0};kind.forEach(k=>window.krMoStats[['add','same','lerp','fit'][k]]++);used.forEach(u=>{if(!u)window.krMoStats.gone++});window.krMoStats.ms=Math.round(performance.now()-t0);if(!items.length){MO=M0;endMorph();return null}return M0}
 function build(i,morph){clearSel();sK=-1;sE=0;endMorph();const old=root,doM=!!(old&&morph&&!red&&old.userData.prims);if(old&&!doM)drop(old)
- seed=5;LY=0;LZ=0;LM=null;parts=[];root=new T.Group();const vv=TXT[mid].v;root.position.set(vv?vv.off[0]:8,0,vv?vv.off[1]:0);ctl.maxDistance=vv?vv.max:240;
+ seed=5;LY=0;LZ=0;LM=null;parts=[];root=new T.Group();if(window.krNoMorph)window.krScene={root,cam,ctl,R,scene};const vv=TXT[mid].v;root.position.set(vv?vv.off[0]:8,0,vv?vv.off[1]:0);ctl.maxDistance=vv?vv.max:240;
  {const sc=sun.shadow.camera,e=vv?vv.sh:80;if(sc.right!==e){Object.assign(sc,{left:-e,right:e,top:e,bottom:-e});sc.updateProjectionMatrix()}}
  scene.add(root);BUILDS[mid][i]();finish();
  if(doM){MO=makeMorph(old);drop(old)}
