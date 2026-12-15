@@ -1542,8 +1542,8 @@ function sdToday(){sdLand('San Diego Mission Road');sdChurch('today');sdCampanar
  const rq=part(null,[-.8,.5,-.4]);roof({cx:-32.5,cz:5,y:4.6,span:9,rise:2,len:26.6,pt:rq,pd:rq,pr:rq});roof({cx:-17.25,cz:-9.5,y:4.6,span:9,rise:2,len:21.5,ry:PI/2,pt:rq,pd:rq,pr:rq});
  part(null);[[-52,10,1.1],[30,-14,1.1],[44,4,1],[14,-26,1],[-44,24,1]].forEach(([x,z,s])=>tree(x,z,s))}
 // ---- San Luis Rey
-const YR={L:48,W:10.9,H:8.8,t:1.5,FH:10.7},YX=YR.W/2,YF=YR.L/2,YCZ=-12.8,YCA=-16.6,YCB=-9,YAR=4.4;
-const YTW={x:YX+3.1,z:YF-3.1,s:6.2},YCH={x:9.6,z:10.5},YQ={xw:-11.05-32*3.0,xa:-11.05,zn:YF-90,d:8,h:5.2};
+const YR={L:52.2,W:10.9,H:8.8,t:1.5,FH:10.7},YX=YR.W/2,YF=YR.L/2,YFR=24,YSH=YFR-YF,YCZ=-11.2,YCA=-16,YCB=-6.4,YAR=5.45;
+const YTW={x:YX+3.1,z:YFR-3.1,s:6.2},YCH={x:9.6,z:10.5},YQ={xw:-11.05-32*3.56,xa:-11.05,zn:YFR-103,d:8,h:5.2};
 const YRC=[-30,5];
 function oct(r,h,k,x,y,z){put(cyl(8),k,x,y+h/2,z,PI/8,r,h,r)}
 function crossM(x,y,z,s=1,k='wood'){B(.15*s,1.3*s,.15*s,k,x,y,z);B(.7*s,.14*s,.15*s,k,x,y+.82*s,z)}
@@ -1577,7 +1577,7 @@ function srFront(st){const H=YR.FH,zf=YF,k='lime';
  {const p=part(null,[-1,.6,.4]);roof({cx:bx,cz:bz-.3,y:H,span:5.4,rise:1.1,len:5.2,ry:PI/2,over:.25,pt:p,pd:p,pr:p})}}
 function srNave(st){const k='lime',H=YR.H,t=YR.t,ru=st==='ruin',today=st==='today';
  [-1,1].forEach(s=>{part(s<0?(today?'Walls of 1811–15':ru?'Walls of the church, still standing':'Walls of adobe faced with fired brick'):null,[s,0,0]);const x=s*(YX-t/2);
-  wallZ(x,-YF,YCA,H,t,k,[-20.8],5.4,7.2,1.1,false);wallZ(x,YCB,YF-1.5,H,t,k,[-3,3.5,11],5.4,7.2,1.1,false);B(t+.4,.45,YF-1.5-YCB,'stone',x,0,(YF-1.5+YCB)/2);B(t+.4,.45,YCA+YF,'stone',x,0,(YCA-YF)/2)});
+  wallZ(x,-YF,YCA,H,t,k,[-21.1],5.4,7.2,1.1,false);wallZ(x,YCB,YF-1.5,H,t,k,[-.9,5.6,13.1],5.4,7.2,1.1,false);B(t+.4,.45,YF-1.5-YCB,'stone',x,0,(YF-1.5+YCB)/2);B(t+.4,.45,YCA+YF,'stone',x,0,(YCA-YF)/2)});
  part(null,[0,0,-1]);GW(gshape(YR.W,H,2.6),t,k,0,0,-YF+t/2);B(YR.W+.4,.45,t+.4,'stone',0,0,-YF+t/2);
  [-1,1].forEach(s=>{part(s<0?'Transepts: a cross-shaped plan':null,[s*1.3,0,-.3]);const xo=s*(YX+YAR-t/2),xm=s*(YX+YAR/2);
   GW(gshape(YCB-YCA,H,2.0,[],[archH(0,5.2,1.1,2.0)]),t,k,xo,0,YCZ,PI/2);B(YAR,H,t,k,xm,0,YCA+t/2);B(YAR,H,t,k,xm,0,YCB-t/2);B(YAR+.4,.45,YCB-YCA+.4,'stone',xm+s*.2,0,YCZ)});
@@ -1631,7 +1631,7 @@ B(19-1.6-(YTW.x+YTW.s/2),wh,.6,wk,(19-1.6+YTW.x+YTW.s/2)/2,0,z1);B(x1-19-2.6,wh,
   part('Franciscan crypts',[.6,.2,-.5]);B(5,2.6,8,'lime',58,0,-28);B(5.3,.4,8.3,'stone',58,0,-28);B(1.2,2.2,.1,'plank',58,0,-23.94);{const p=part(null,[.6,.6,-.5]);roof({cx:58,cz:-28,y:2.6,span:5,rise:1.3,len:8.5,pt:p,pd:p,pr:p})}}
 }
 // ---- quadrangle of the 1820s
-function srQuad(){const{xw,xa,zn,d,h}=YQ,zf=YF,za=YF-4.2,w=xa-xw,cx=(xw+xa)/2,xe=-YX,w2=xe-xw;
+function srQuad(){const{xw,xa,zn,d,h}=YQ,zf=YFR,za=YFR-4.2,w=xa-xw,cx=(xw+xa)/2,xe=-YX,w2=xe-xw;
  part('Arcade of 32 arches',[-.2,.05,1.2]);const doors=[];for(let i=0;i<32;i++)doors.push([-w/2+(i+.5)*w/32,2.2,3.6]);
  GW(gshape(w,4.3,0,doors),.9,'lime',cx,0,zf-.45);B(w+.3,.3,1.2,'lime',cx,4.3,zf-.45);B(w,.12,3.4,'floor',cx,0,zf-2.3);B(w+.4,.3,1.3,'stone',cx,0,zf-.45);
  {const p=part(null,[-.2,.6,1.2]);shed({x0:xw,x1:xa,zH:za,yH:h,zL:zf+.5,yL:4.6,pt:p,pd:p,ts:1.6})}
@@ -1640,7 +1640,7 @@ function srQuad(){const{xw,xa,zn,d,h}=YQ,zf=YF,za=YF-4.2,w=xa-xw,cx=(xw+xa)/2,xe
  const dr=[];for(let x=xa-3;x>xw+4;x-=13.3)dr.push([x,za+.07,0]);rng("Convento: friars' rooms, guest rooms and kitchen",[-.3,0,.6],(xw+xe)/2,za-d/2,w2,d,dr);
  const zb=za-d;rng('Workshops',[-1,0,0],xw+d/2,(zb+zn)/2,d,zb-zn,[-6,-28,-50].map(z=>[xw+d+.07,z,PI/2]));
  rng('Storerooms and winery',[0,0,-1],(xw+d+xe)/2,zn+d/2,xe-xw-d,d,[-88,-64,-40,-22].map(x=>[x,zn+d+.07,0]));
- rng('Living quarters and infirmary',[1,0,-.4],xe-d/2,(zn+d-YF-1)/2,d,-YF-1-zn-d,[-34,-48].map(z=>[xe-d-.07,z,PI/2]));
+ rng('Living quarters and infirmary',[1,0,-.4],xe-d/2,(zn+d+YSH-YF-1)/2,d,YSH-YF-1-zn-d,[-34,-48].map(z=>[xe-d-.07,z,PI/2]));
  part('Great patio',[0,.15,0]);const pcx=(xw+d+xe)/2,pcz=(zb+zn+d)/2;B(2.4,.06,zb-zn-d-1,'road',pcx,0,pcz);B(xe-xw-d-1,.06,2.4,'road',pcx,0,pcz);fountain(pcx,pcz);
  for(let x=xw+d+6;x<xe-10;x+=6.6)CY(.16,3.3,'wood',x,0,zb-3.1,6);put(UB,'bed',(xw+d+xe-8)/2,3.5,zb-1.55,0,xe-8-xw-d,.22,3.4,-.35,0);
  part('Pepper tree, planted in 1830',[0,.6,0]);pepper(-26,6,.42)}
@@ -1665,50 +1665,51 @@ function slr1798(){srLand('El Camino Real',{rz:60});
  part('Corral for cattle and horses',[.9,0,-.5]);{const c=[24,-16],r=8;for(let i=0;i<36;i++){const a=i/36*2*PI;CY(.13,2.1,'pole',c[0]+Math.cos(a)*r,0,c[1]+Math.sin(a)*r*.75,6)}[.9,1.7].forEach(y=>{for(let i=0;i<36;i++){const a=(i+.5)/36*2*PI;put(cyl(5),'pole',c[0]+Math.cos(a)*r,y,c[1]+Math.sin(a)*r*.75,-a+PI/2,.06,1.45,.06,0,PI/2)}})}
  kiicha([[34,6,2.4],[40,14,2.6],[33,20,2.2],[46,4,2.5],[44,24,2.3],[-40,-18,2.4],[-34,-24,2.2],[-46,-26,2.5]],'Kiicha: houses of tule over branches',[1,0,.3]);
  part(null);[[-24,-12,1.1],[10,-20,1],[-6,28,1],[26,30,1.1],[-44,6,1.2],[52,-10,1]].forEach(([x,z,s])=>tree(x,z,s))}
-function slr1830(){srLand('El Camino Real',{rz:62});srNave('full');srFront('full');srDome('full');srInterior('full');srTower('full');srChapel('full');srCemetery('full');srQuad();srBarracks('full');
+function slr1830(){srLand('El Camino Real',{rz:62});LZ=YSH;srNave('full');srFront('full');srDome('full');srInterior('full');LZ=0;srTower('full');srChapel('full');srCemetery('full');srQuad();srBarracks('full');
  part(null);CY(.13,9.5,'wood',-60,0,38,6);B(2.4,1.5,.06,'paint',-58.75,7.7,38);
  kiicha([[44,-4,2.2],[50,6,2.3],[43,14,2.1],[51,-14,2.2],[55,20,2.1],[46,28,2.2]],'Payómkawichum houses',[1,0,.2]);
  part(null);[[30,-34,1],[44,40,1.1],[-20,80,1],[-90,40,1.1],[-125,44,1],[10,96,1.1]].forEach(([x,z,s])=>tree(x,z,s))}
-function slr1890(){srLand('Road to Oceanside',{rz:62});srNave('ruin');srFront('ruin');srDome('ruin');srInterior('ruin');srTower('ruin');srChapel('ruin');srCemetery('ruin');srBarracks('ruin');
- const{xw,xa,zn,d}=YQ,zf=YF,bay=(xa-xw)/32;
+function slr1890(){srLand('Road to Oceanside',{rz:62});LZ=YSH;srNave('ruin');srFront('ruin');srDome('ruin');srInterior('ruin');LZ=0;srTower('ruin');srChapel('ruin');srCemetery('ruin');srBarracks('ruin');
+ const{xw,xa,zn,d}=YQ,zf=YFR,bay=(xa-xw)/32;
  part('Arches of the convento, still standing',[-.3,.1,1]);[0,1,2,3,4,5,6,8,9,10,11,13,14,17,18,22].forEach(i=>{const x=xa-(i+.5)*bay;GW(gshape(bay,4.3,0,[[0,2.2,3.6]]),.9,i%4===3?'adobe':'lime',x,0,zf-.45);if(i<12)B(bay,.3,1.2,'adobe',x,4.3,zf-.45)});
- part('Mounds where the quadrangle stood',[-1,0,-.3]);const za=YF-4.2;for(let i=0;i<70;i++){const t=rnd(),sd=i%4;let x,z;if(sd===0){x=xw+t*(-YX-xw);z=za-d/2}else if(sd===1){x=xw+d/2;z=zn+t*(za-zn)}else if(sd===2){x=xw+t*(-YX-xw);z=zn+d/2}else{x=-YX-d/2;z=zn+t*(-YF-zn)}put(SPH,'adobe',x,0,z,rnd()*3,2.4+rnd()*2,.5+rnd()*.9,2.4+rnd()*1.5)}
+ part('Mounds where the quadrangle stood',[-1,0,-.3]);const za=YFR-4.2;for(let i=0;i<70;i++){const t=rnd(),sd=i%4;let x,z;if(sd===0){x=xw+t*(-YX-xw);z=za-d/2}else if(sd===1){x=xw+d/2;z=zn+t*(za-zn)}else if(sd===2){x=xw+t*(-YX-xw);z=zn+d/2}else{x=-YX-d/2;z=zn+t*(YSH-YF-zn)}put(SPH,'adobe',x,0,z,rnd()*3,2.4+rnd()*2,.5+rnd()*.9,2.4+rnd()*1.5)}
  [[-30,za-d/2,9,3.2,.9],[-70,za-d/2,5,2.2,.9],[xw+d/2,-40,.9,2.6,8],[-90,zn+d/2,6,2,.9]].forEach(([x,z,w,h,dd])=>B(w,h,dd,'adobe',x,0,z));
- part('Pepper tree of 1830',[0,.6,0]);pepper(-26,6,.85);
+ part('Pepper tree of 1830',[0,.6,0]);pepper(-31,6,.85);
  part(null);[[30,-34,1],[-60,-20,1.1],[44,40,1.1],[-122,-70,1],[-90,40,1.1],[-125,44,1]].forEach(([x,z,s])=>tree(x,z,s))}
-function slrToday(){srLand(null);srNave('today');srFront('today');srDome('today');srInterior('today');srTower('today');srChapel('today');srCemetery('today');srBarracks('today');
+function slrToday(){srLand(null);LZ=YSH;srNave('today');srFront('today');srDome('today');srInterior('today');LZ=0;srTower('today');srChapel('today');srCemetery('today');srBarracks('today');
  part(null);strip(x=>43+Math.sin(x/37)*.5,-125,90,7,'road');B(72,.06,22,'road',50,0,28.5);
- // convento: twelve arches, roof terrace, friars' floor above
- const xa=YQ.xa,xw=xa-12*3.0,w=xa-xw,cx=(xw+xa)/2,zf=YF,n=12,bay=w/n;
- part('Convento: museum below, friars above',[-.2,0,1]);const ar=[];for(let i=0;i<n;i++)ar.push([-w/2+(i+.5)*bay,2.2,3.8]);
+ // convento: the twelve surviving arches and a solid west end, roof terrace, friars' floor above
+ const xa=YQ.xa,xw=xa-12*3.56,w=xa-xw,cx=(xw+xa)/2,zf=YFR,n=12,bay=w/n,xe=-62.8,we=xw-xe;
+ part('Convento: museum below, friars above',[-.2,0,1]);const ar=[];for(let i=0;i<n;i++)ar.push([-w/2+(i+.5)*bay,2.6,3.9]);
  GW(gshape(w,4.75,0,ar),.8,'lime',cx,0,zf-.4);B(w+.3,.35,.5,'stone',cx,0,zf-.4);B(w,.3,3.4,'lime',cx,4.75,zf-1.7);B(w+.3,.2,.55,'lime',cx,4.75,zf-.25);
  for(let i=0;i<=n;i++){const x=xw+i*bay;B(.36,1.05,.36,'lime',x,5.05,zf-.3);if(i<n)B(bay-.4,.75,.08,'wood',x+bay/2,5.15,zf-.3)}B(w+.2,.14,.4,'lime',cx,6.1,zf-.3);
- const zr=zf-3.4;B(w,8.4,6,'lime',cx,0,zr-3);for(let i=0;i<n;i++){const x=xw+(i+.5)*bay;B(1.2,2.6,.1,'plank',x,0,zr+.06);B(.85,1.15,.1,'dark',x,6.1,zr+.06)}
- {const p=part(null,[-.2,.5,1]);roof({cx,cz:zr-3,y:8.4,span:6,rise:1.4,len:w+.6,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2})}
+ B(we,4.75,3.4,'lime',(xe+xw)/2,0,zf-1.7);B(we+.3,.35,3.6,'stone',(xe+xw)/2,0,zf-1.7);B(1.2,2.6,.12,'plank',(xe+xw)/2,0,zf+.03);B(we,.3,3.4,'lime',(xe+xw)/2,4.75,zf-1.7);
+ const zr=zf-3.4;B(w+we,8.4,6,'lime',(xe+xa)/2,0,zr-3);for(let i=0;i<n;i++){const x=xw+(i+.5)*bay;B(1.2,2.6,.1,'plank',x,0,zr+.06);B(.85,1.15,.1,'dark',x,6.1,zr+.06)}
+ {const p=part(null,[-.2,.5,1]);roof({cx:(xe+xa)/2,cz:zr-3,y:8.4,span:6,rise:1.4,len:w+we+.6,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2})}
  // O'Keefe's smaller quadrangle
- const q=part('Smaller quadrangle, built 1892–1905',[-.6,0,-.7]),zn=-21.4,zc=zr-6;const rB=(x0,x1,z0,z1,h)=>{B(x1-x0,h,z1-z0,'lime',(x0+x1)/2,0,(z0+z1)/2);B(x1-x0+.3,.4,z1-z0+.3,'stone',(x0+x1)/2,0,(z0+z1)/2)};
- const qe=-20.2,qw=-36.3,qn=-11.8;rB(qe,xa,zn,zc,8.4);rB(xw,qw,zn,zc,8.4);rB(qw,qe,zn,qn,8.4);[[qe-.05,-2,PI/2],[qe-.05,6,PI/2],[qw+.05,0,PI/2],[-34,qn-.05,0]].forEach(([x,z,ry])=>B(1.2,2.6,.12,'plank',x,0,z,ry));
- for(let z=zn+2;z<zc;z+=3.4)[-1,1].forEach(s=>B(.12,1.1,.8,'dark',s<0?xw-.06:xa+.06,6.1,z));
- {const p=part(null,[-.6,.5,-.7]);roof({cx:(qe+xa)/2,cz:(zn+zc)/2,y:8.4,span:xa-qe,rise:1.8,len:zc-zn+.4,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(xw+qw)/2,cz:(zn+zc)/2,y:8.4,span:qw-xw,rise:1.8,len:zc-zn+.4,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(qw+qe)/2,cz:(zn+qn)/2,y:8.4,span:qn-zn,rise:1.8,len:qe-qw,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2})}
+ const q=part('Smaller quadrangle, built 1892–1905',[-.6,0,-.7]),zn=-28,zc=zr-6;const rB=(x0,x1,z0,z1,h)=>{B(x1-x0,h,z1-z0,'lime',(x0+x1)/2,0,(z0+z1)/2);B(x1-x0+.3,.4,z1-z0+.3,'stone',(x0+x1)/2,0,(z0+z1)/2)};
+ const qe=-25,qw=-54,qn=-17.4,qx=-16;rB(qe,qx,zn,zc,8.4);rB(xe,qw,zn,zc,8.4);rB(qw,qe,zn,qn,8.4);rB(qx,-YX,9.7,zc,5.2);rB(qx,-7.1,-28,-18.6,6);[[qe-.05,-6,PI/2],[qe-.05,6,PI/2],[qw+.05,-2,PI/2],[-40,qn-.05,0]].forEach(([x,z,ry])=>B(1.2,2.6,.12,'plank',x,0,z,ry));
+ for(let z=zn+2;z<zc;z+=3.4)[-1,1].forEach(s=>B(.12,1.1,.8,'dark',s<0?xe-.06:qx+.06,6.1,z));
+ {const p=part(null,[-.6,.5,-.7]);roof({cx:(qe+qx)/2,cz:(zn+zc)/2,y:8.4,span:qx-qe,rise:1.8,len:zc-zn+.4,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(xe+qw)/2,cz:(zn+zc)/2,y:8.4,span:qw-xe,rise:1.8,len:zc-zn+.4,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(qx-YX)/2,cz:(9.7+zc)/2,y:5.2,span:-YX-qx,rise:1.2,len:zc-9.7+.3,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(qx-7.1)/2,cz:-23.3,y:6,span:9.4,rise:1.3,len:-7.1-qx+.3,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2});roof({cx:(qw+qe)/2,cz:(zn+qn)/2,y:8.4,span:qn-zn,rise:1.8,len:qe-qw,ry:PI/2,pt:p,pd:p,pr:p,ts:1.2})}
  use(q);const cw=qe-qw,cxq=(qw+qe)/2,czq=(qn+zc)/2,cd=zc-qn;for(let i=0;i<=8;i++){const x=qw+2.4+i*(cw-4.8)/8;CY(.16,3,'wood',x,0,zc-2.4,6);CY(.16,3,'wood',x,0,qn+2.4,6)}for(let i=1;i<8;i++){const z=qn+2.4+i*(cd-4.8)/8;CY(.16,3,'wood',qw+2.4,0,z,6);CY(.16,3,'wood',qe-2.4,0,z,6)}
  put(UB,'tile',cxq,3.35,zc-1.2,0,cw,.2,2.6,-.3,0);put(UB,'tile',cxq,3.35,qn+1.2,0,cw,.2,2.6,.3,0);put(UB,'tile',qw+1.2,3.35,czq,0,2.6,.2,cd-4.8,0,.3);put(UB,'tile',qe-1.2,3.35,czq,0,2.6,.2,cd-4.8,0,-.3);
  part(null);fountain(cxq-2,czq-1);[[qw+3.5,qn+3.5],[qe-3.5,qn+3.5],[qw+3.5,zc-6]].forEach(([x,z])=>palm(x,z,.85));
- part('Pepper tree, planted in 1830',[0,.6,0]);pepper(-26,6,1);
+ part('Pepper tree, planted in 1830',[0,.6,0]);pepper(-31,6,1);
  // narrow patio by the church
- part(null);CY(1.2,.6,'stone',-8.25,0,4,10);CY(1,.5,'water',-8.25,.12,4,10);[[-8.3,-4],[-8.3,12]].forEach(([x,z])=>put(ICO,'leaf',x,.8,z,rnd()*3,1.3,.9,1.3));
+ part(null);CY(1.2,.6,'stone',-10.7,0,-2,10);CY(1,.5,'water',-10.7,.12,-2,10);[[-10.7,-10],[-10.7,5]].forEach(([x,z])=>put(ICO,'leaf',x,.8,z,rnd()*3,1.3,.9,1.3));
  // retreat center of 1949 along the lines of the old quadrangle, and its gardens
- const rp=part('Retreat center, 1949',[-1,0,-.6]),rh=7.6;B(11,rh,83,'lime',-94,0,-17.5);B(79.5,rh,11,'lime',-48.75,0,-53.5);B(12,rh,27,'lime',-15,0,-34.5);
- for(let z=-46;z<22;z+=3.4){B(.1,1.2,.8,'dark',-88.44,1.4,z);B(.1,1.2,.8,'dark',-88.44,4.9,z)}for(let x=-86;x<-22;x+=3.4){B(.8,1.2,.1,'dark',x,1.4,-47.94);B(.8,1.2,.1,'dark',x,4.9,-47.94)}
- {const p=part(null,[-1,.5,-.6]);roof({cx:-94,cz:-17.5,y:rh,span:11,rise:2,len:83.6,pt:p,pd:p,pr:p,ts:1.6});roof({cx:-48.75,cz:-53.5,y:rh,span:11,rise:2,len:79.5,ry:PI/2,pt:p,pd:p,pr:p,ts:1.6});roof({cx:-15,cz:-34.5,y:rh,span:12,rise:2,len:27,pt:p,pd:p,pr:p,ts:1.6})}
- part('Gardens on the old patio',[-.6,.2,-.2]);const gx=-68;B(40,.05,70,'leaf',gx,0,-13);B(2,.07,62,'road',gx,0,-16);B(40,.07,2,'road',gx,0,-24);[5.5,4.1].forEach((r,i)=>CY(r,.08+i*.02,i?'leaf':'road',gx,0,-24,28));
+ const rp=part('Retreat center, 1949',[-1,0,-.6]),rh=7.6;B(16,rh,90,'lime',-117,0,-25);B(115,rh,16,'lime',-75.5,0,-71);B(12,rh,52,'lime',-24,0,-54);B(28.7,rh,11.2,'lime',-128.35,0,25.1);B(6,rh,7.4,'lime',-128,0,-39.3);
+ for(let z=-60;z<17;z+=3.4){B(.1,1.2,.8,'dark',-108.94,1.4,z);B(.1,1.2,.8,'dark',-108.94,4.9,z)}for(let x=-106;x<-31;x+=3.4){B(.8,1.2,.1,'dark',x,1.4,-62.94);B(.8,1.2,.1,'dark',x,4.9,-62.94)}for(let z=-60;z<-30;z+=3.4){B(.1,1.2,.8,'dark',-30.06,1.4,z);B(.1,1.2,.8,'dark',-30.06,4.9,z)}
+ {const p=part(null,[-1,.5,-.6]);roof({cx:-117,cz:-25,y:rh,span:16,rise:2.6,len:90.6,pt:p,pd:p,pr:p,ts:1.6});roof({cx:-75.5,cz:-71,y:rh,span:16,rise:2.6,len:115.6,ry:PI/2,pt:p,pd:p,pr:p,ts:1.6});roof({cx:-24,cz:-54,y:rh,span:12,rise:2,len:52.6,pt:p,pd:p,pr:p,ts:1.6});roof({cx:-128.35,cz:25.1,y:rh,span:11.2,rise:2,len:29.3,ry:PI/2,pt:p,pd:p,pr:p,ts:1.6})}
+ part('Gardens on the old patio',[-.6,.2,-.2]);const gx=-86;B(44,.05,84,'leaf',gx,0,-20);B(32,.05,32,'leaf',-47,0,-45);B(2,.07,78,'road',gx,0,-21);B(44,.07,2,'road',gx,0,-24);[5.5,4.1].forEach((r,i)=>CY(r,.08+i*.02,i?'leaf':'road',gx,0,-24,28));
  for(let a=0;a<8;a++)put(ICO,'leaf',gx+Math.cos(a*PI/4)*8,.6,-24+Math.sin(a*PI/4)*8,0,1,.7,1);for(let i=0;i<5;i++)[-6,6].forEach(dx=>put(ICO,'leaf',gx+dx,.5,0+i*4.2,0,1.4,.6,1.4));
- [[-82,-38],[-56,-40],[-82,8],[-54,8],[-30,-36],[-40,-30],[-84,-12]].forEach(([x,z])=>tree(x,z,1));
+ [[-98,-45],[-70,-48],[-98,8],[-72,10],[-45,-40],[-80,-55],[-100,-15]].forEach(([x,z])=>tree(x,z,1));
  // front: brick fountain, lawns and trees
  part(null);{const fx=-40,fz=28.9;CY(3.4,.9,'floor',fx,0,fz,8);CY(3.0,.75,'water',fx,.2,fz,8);CY(.5,2.2,'bronze',fx,0,fz,10,.7);CY(1.3,.35,'bronze',fx,2.2,fz,12,.6);put(SPH,'bronze',fx,2.9,fz,0,.75,.85,.75)}
- B(41,.05,4.4,'leaf',cx,0,zf+2.4);[[-54,30,1.1],[-80,30,1],[-112,20,1.1],[-50,66,1.1],[-70,84,1]].forEach(([x,z,s])=>tree(x,z,s));pepper(-66,29.5,.85);pepper(-30,62,1);pepper(-24,74,.9);
+ B(41,.05,4.4,'leaf',cx,0,zf+2.4);[[-54,31,1.1],[-80,31,1],[-100,37,1.1],[-50,66,1.1],[-70,84,1]].forEach(([x,z,s])=>tree(x,z,s));pepper(-66,29.5,.85);pepper(-30,62,1);pepper(-24,74,.9);
  palm(-50,10,1);palm(-6,-34,1.05);palm(12,-30,.95);palm(-48,30.5,1)}
 // ---- San Juan Capistrano
-const JN={x:5.6,F:24,ta:-15.7,tb:-4.2,tw:-9.8,te:10.6,sa:-24.5,t:1.5,H:14.7},JE={x0:-21.8,x1:-13,zs:-8},JQ={xw:-80.8,xwi:-70.5,zn:-90.2,zni:-80,zs:-21.3,zsi:-33.4,xs0:-53},JRC=[-45,-35];
+const JN={x:5.6,F:29.5,ta:-15.7,tb:-4.2,tw:-12.8,te:12.8,sa:-24.5,t:1.5,H:14.7},JE={x0:-26.6,x1:-17.8,zs:-8},JQ={xw:-99,xwi:-88,zn:-113,zni:-101,zs:-23,zsi:-39,xs0:-73},JRC=[-45,-35];
 function jLand(roads,R=135){part(null);const g=new T.CircleGeometry(R,96);g.rotateX(-PI/2);put(g,'groundL',JRC[0],0,JRC[1]);g.dispose();
  (roads||[]).forEach(([label,f,a,b,w,ax])=>{part(label);if(ax==='z'){const sh=new T.Shape(),N=30,L=[],R=[];for(let i=0;i<=N;i++){const z=a+(b-a)*i/N,x=f(z);L.push([x-w/2,z]);R.push([x+w/2,z])}
   const pts=L.concat(R.reverse());pts.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));const sg=new T.ShapeGeometry(sh);sg.rotateX(-PI/2);put(sg,'road',0,.03,0);sg.dispose()}else strip(f,a,b,w,'road')})}
@@ -1724,10 +1725,10 @@ function stubs(x0,z0,x1,z1,hs,k,t=1.5){const n=hs.length,dx=(x1-x0)/n,dz=(z1-z0)
 // ---- the great stone church, 1797–1806
 function jcFull(){const{x:X,F,ta,tb,tw,te,sa,t,H}=JN,k='lime';
  [-1,1].forEach(s=>{part(s<0?'Sandstone walls':null,[s,0,0]);B(t,H,F-t-tb,k,s*(X-t/2),0,(F-t+tb)/2);B(t+.5,.6,F-tb,'stone',s*(X-t/2),0,(F+tb)/2);
-  for(const z of [1,8,15])B(.12,2.4,1.3,'dark',s*(X+.01),H-5.2,z);B(t,H,ta-sa,k,s*(X-t/2),0,(ta+sa)/2)});
+  for(const z of [1.5,9.5,17.5,24])B(.12,2.4,1.3,'dark',s*(X+.01),H-5.2,z);B(t,H,ta-sa,k,s*(X-t/2),0,(ta+sa)/2)});
  part(null,[0,0,-1]);B(2*X,H,t,k,0,0,sa+t/2);
  [[tw,-X,-1],[X,te,1]].forEach(([a,b,s])=>{part(s<0?'Transepts: a cross in plan':null,[s*1.3,0,-.3]);B(t,H,tb-ta,k,s<0?a+t/2:b-t/2,0,(ta+tb)/2);B(b-a,H,t,k,(a+b)/2,0,ta+t/2);B(b-a,H,t,k,(a+b)/2,0,tb-t/2);B(.12,2.4,1.3,'dark',s<0?a-.01:b+.01,H-5.2,(ta+tb)/2)});
- part('Sacristy',[-1.2,0,-.6]);const sx=-9;B(t,9,ta-sa,k,sx+t/2,0,(ta+sa)/2);B(-X-sx,9,t,k,(sx-X)/2,0,sa+t/2);B(-X-sx+.3,.4,ta-sa+.3,k,(sx-X)/2,9,(ta+sa)/2);put(HEMI,k,(sx-X)/2,9.4,(ta+sa)/2,0,1.4,1.1,1.4);
+ part('Sacristy',[-1.2,0,-.6]);const sx=JN.tw;B(t,9,ta-sa,k,sx+t/2,0,(ta+sa)/2);B(-X-sx,9,t,k,(sx-X)/2,0,sa+t/2);B(-X-sx+.3,.4,ta-sa+.3,k,(sx-X)/2,9,(ta+sa)/2);put(HEMI,k,(sx-X)/2,9.4,(ta+sa)/2,0,1.4,1.1,1.4);
  part('Façade',[0,.1,1]);GW(gshape(2*X,H,3.2,[[0,3,5.4]],[circH(0,9.6,1.1)]),t,k,0,0,F-t/2);B(3,5.4,.12,'plank',0,0,F-t/2);[-1,1].forEach(s=>B(.6,H,.3,k,s*(X-.3),0,F+.1));B(2*X+.3,.45,.45,k,0,H-.45,F+.05);crossM(0,H+3.2,F-t/2,1.1,'dark');
  part('Seven domes',[0,1.6,0]);B(2*X,.5,F-sa-t,k,0,H,(F-t+sa)/2);B(te-tw,.5,tb-ta,k,(tw+te)/2,H,(ta+tb)/2);
  const nz=[],L=F-t-tb;for(let i=0;i<4;i++)nz.push(tb+(i+.5)*L/4);nz.forEach(z=>put(HEMI,k,0,H+.5,z,0,4.4,2.3,3.1));
@@ -1766,9 +1767,9 @@ function jcRuin(st){const{x:X,F,ta,tb,tw,te,sa,t}=JN,k='stone',today=st==='today
  else{GW(gshape(2*X,12.6,0,[[0,7,9.6]]),1.6,k,0,0,ta+.8);B(t,12.6,ta-sa,k,-X+t/2,0,(ta+sa)/2);B(t,12.6,ta-sa,k,X-t/2,0,(ta+sa)/2);B(2*X,12.6,t,k,0,0,sa+t/2);B(4.6,6.4,.3,'stone',0,.9,sa+t+.15);B(2*X+.4,.5,.5,k,0,12.6,ta+.8)}
  part(today?'Sacristy, still standing':'Sacristy, still standing',[-1.2,0,-.6]);const sx=-9;B(t,today?8:9,ta-sa,k,sx+t/2,0,(ta+sa)/2);B(-X-sx,today?8:9,t,k,(sx-X)/2,0,sa+t/2);B(-X-sx,today?8:9,t,k,(sx-X)/2,0,ta-t/2);if(today)B(-X-sx+.3,.4,ta-sa+.3,'stone',(sx-X)/2,8,(ta+sa)/2)}
 // ---- bell wall of 1813, Serra's chapel, quadrangle
-function jBellWall(st){const z=-7.4,x0=JE.x0,xg=-17.4,x1=JN.tw,k=st==='today'?'adobe':'lime';part(st==='today'?'Bell wall, 1813':'Bell wall, built after the earthquake',[-.4,.3,.9]);
+function jBellWall(st){const z=-7.4,x0=JE.x0,xg=JE.x0+4.4,x1=JN.tw,k=st==='today'?'adobe':'lime';part(st==='today'?'Bell wall, 1813':'Bell wall, built after the earthquake',[-.4,.3,.9]);
  const gs=new T.Shape();gs.moveTo(-2.2,0);gs.lineTo(2.2,0);gs.lineTo(2.2,5.2);gs.quadraticCurveTo(2.1,7.6,0,7.6);gs.quadraticCurveTo(-2.1,7.6,-2.2,5.2);gs.lineTo(-2.2,0);GW(gs,1.1,k,(x0+xg)/2,0,z);crossM((x0+xg)/2,7.6,z,.8,'dark');
- const w=x1-xg,cx=(xg+x1)/2,xs=[-16.45,-14.55,-12.65,-10.75],hs=xs.map(x=>archH(x-cx,2.2,1.3,2.3));const bs=new T.Shape();bs.moveTo(-w/2,0);bs.lineTo(w/2,0);bs.lineTo(w/2,5.4);bs.lineTo(w/2-2.4,5.4);bs.lineTo(w/2-2.4,5.0);bs.lineTo(-w/2,5.0);bs.lineTo(-w/2,0);
+ const w=x1-xg,cx=(xg+x1)/2,xs=[-20.35,-18.45,-16.55,-14.65],hs=xs.map(x=>archH(x-cx,2.2,1.3,2.3));const bs=new T.Shape();bs.moveTo(-w/2,0);bs.lineTo(w/2,0);bs.lineTo(w/2,5.4);bs.lineTo(w/2-2.4,5.4);bs.lineTo(w/2-2.4,5.0);bs.lineTo(-w/2,5.0);bs.lineTo(-w/2,0);
  hs.forEach(f=>{const p=new T.Path();f(p);bs.holes.push(p)});GW(bs,1.1,k,cx,0,z);
  xs.forEach((x,i)=>{const s=i<2?.82:.68;put(BELL,'bronze',x,2.45,z,0,s,s,s);B(1.3,.14,.14,'wood',x,2.45+s*1.05+.05,z)});B(x1-x0,.5,2.2,'stone',(x0+x1)/2,0,z+1.6)}
 function jSerra(st){const{x0,x1,zs}=JE,z0=-44,k='lime',today=st==='today',ru=st==='ruin';
@@ -1782,30 +1783,30 @@ function jSerra(st){const{x0,x1,zs}=JE,z0=-44,k='lime',today=st==='today',ru=st=
 function jQuad(st){const{xw,xwi,zn,zni,zs,zsi,xs0}=JQ,ex0=JE.x0,ex1=JE.x1,ru=st==='ruin',today=st==='today',full=st==='full';
  const L=(a,b,c)=>today?a:ru?b:c;
  if(!ru){wing({x0:xw,x1:xwi,z0:zn,z1:zs,arc:'e',label:L('West wing','',"Workshops: weaving, soap and forge"),d:[-1,0,0]});wing({x0:xwi,x1:ex0,z0:zn,z1:zni,arc:'s',label:L('North wing','',"Carpenters, shoemakers and hide stores"),d:[0,0,-1]})}
- else{part('Mounds of the workshops',[-1,0,-.5]);mounds(xw+5,zn+5,xw+5,zs,16);mounds(xwi,zn+5,ex0,zn+5,14);stubs(xwi+.4,zs,xwi+.4,-60,[1.2,2.4,0,1.6,3.0,0,1.1],'adobe',.9);stubs(-60,zni-.4,-30,zni-.4,[2.2,0,1.4,2.8,0,1.6],'adobe',.9)}
+ else{part('Mounds of the workshops',[-1,0,-.5]);mounds(xw+5,zn+5,xw+5,zs,16);mounds(xwi,zn+5,ex0,zn+5,14);stubs(xwi+.4,zs,xwi+.4,-75,[1.2,2.4,0,1.6,3.0,0,1.1],'adobe',.9);stubs(-75,zni-.4,-35,zni-.4,[2.2,0,1.4,2.8,0,1.6],'adobe',.9)}
  wing({x0:ex0,x1:ex1,z0:zn,z1:-44,arc:'w',label:L('East wing','East wing','Storerooms and wine room'),d:[1,0,-.3]});
  wing({x0:xs0,x1:ex0,z0:zsi,z1:zs,arc:'s',ad:3.6,label:L("Padres' quarters, restored","Padres' quarters, still roofed","Friars' rooms, kitchen and refectory"),d:[0,0,.8]});
  if(!ru){part(null);B(xs0-xwi,3,.6,'lime',(xs0+xwi)/2,0,zs-.3)}
  part(full?'Great patio, with three water channels':today?'Central courtyard and fountain':null,[0,.15,0]);const pcx=(xwi+ex0)/2,pcz=(zni+zsi)/2;
  if(full){[-12,0,12].forEach(dx=>B(.7,.05,zsi-zni,'water',pcx+dx,.02,pcz))}
- if(today){const fx=-45.4,fz=-56;oct(2.6,.7,'floor',fx,0,fz);oct(2.2,.62,'water',fx,.1,fz);CY(.3,1.6,'stone',fx,0,fz,8);CY(1,.25,'stone',fx,1.6,fz,10);CY(.25,.7,'stone',fx,1.85,fz,8);B(2,.06,zsi-zni,'road',pcx,0,pcz);B(ex0-xwi,.06,2,'road',pcx,0,pcz);
-  [[-60,-70],[-32,-70],[-60,-42],[-32,-42]].forEach(([x,z])=>{B(9,.12,7,'leaf',x,0,z)});[[-58,-66],[-33,-44],[-57,-45]].forEach(([x,z])=>palm(x,z,.9));tree(-34,-68,.9);pepper(-62,-50,.6)}
- if(ru){part(null);tree(-40,-60,1);tree(-55,-48,.9)}}
-function jPlazaRange(st){const x0=-64.7,x1=-55,z0=-20.2,z1=st==='full'?20:7.3;
+ if(today){const fx=pcx,fz=pcz;oct(2.6,.7,'floor',fx,0,fz);oct(2.2,.62,'water',fx,.1,fz);CY(.3,1.6,'stone',fx,0,fz,8);CY(1,.25,'stone',fx,1.6,fz,10);CY(.25,.7,'stone',fx,1.85,fz,8);B(2,.06,zsi-zni,'road',pcx,0,pcz);B(ex0-xwi,.06,2,'road',pcx,0,pcz);
+  [[-12,-13],[12,-13],[-12,13],[12,13]].forEach(([dx,dz])=>{B(11,.12,10,'leaf',pcx+dx,0,pcz+dz)});[[-14,-12],[15,12],[-13,13]].forEach(([dx,dz])=>palm(pcx+dx,pcz+dz,.9));tree(pcx+15,pcz-14,.9);pepper(pcx-16,pcz+9,.6)}
+ if(ru){part(null);tree(-50,-70,1);tree(-65,-55,.9)}}
+function jPlazaRange(st){const x0=-82,x1=-70,z0=-23,z1=st==='full'?20:16;
  if(st==='ruin'){wing({x0,x1,z0,z1:-2,arc:'e',label:'Range along the plaza, half fallen',d:[-1,0,.4]});mounds(x0+4,-1,x0+4,7,4);return}
  wing({x0,x1,z0,z1,arc:'e',label:st==='full'?'Guest rooms, majordomo and guardhouse':'Range along the old plaza',d:[-1,0,.4]})}
-function jIndustry(st){const cx=-88,cz=-73,ru=st==='ruin',full=st==='full';
+function jIndustry(st){const cx=-80,cz=-73,ru=st==='ruin',full=st==='full';
  part(full?'Tallow vats, kilns and foundry':ru?'Ruins of the workshops yard':'Industrial area: vats and kilns',[-1,.2,-.2]);
- [[-86,-82],[-86,-76.5]].forEach(([x,z])=>{CY(2.1,ru?.4:1.0,'stone',x,0,z,12);CY(1.7,ru?.42:1.02,'dark',x,0,z,12)});
- [[-86,-68],[-86,-61]].forEach(([x,z])=>{B(3.4,1.6,3.4,'adobe',x,0,z);if(!ru)put(HEMI,'adobe',x,1.6,z,0,1.7,1.4,1.7);B(.12,.9,.9,'dark',x+1.76,.2,z)});
- if(full){B(4.4,3,8,'adobe',-86,0,-50);{const p=part(null,[-1,.6,-.2]);roof({cx:-86,cz:-50,y:3,span:4.4,rise:1.3,len:8.5,pt:p,pd:p,pr:p})}CY(.35,2.6,'adobe',-86,3,-68,8)}
- if(ru)mounds(-87,-48,-87,-84,6)}
+ [[-79,-84],[-79,-78.5]].forEach(([x,z])=>{CY(2.1,ru?.4:1.0,'stone',x,0,z,12);CY(1.7,ru?.42:1.02,'dark',x,0,z,12)});
+ [[-79,-70],[-79,-63]].forEach(([x,z])=>{B(3.4,1.6,3.4,'adobe',x,0,z);if(!ru)put(HEMI,'adobe',x,1.6,z,0,1.7,1.4,1.7);B(.12,.9,.9,'dark',x+1.76,.2,z)});
+ if(full){B(4.4,3,8,'adobe',-79,0,-52);{const p=part(null,[-1,.6,-.2]);roof({cx:-79,cz:-52,y:3,span:4.4,rise:1.3,len:8.5,pt:p,pd:p,pr:p})}CY(.35,2.6,'adobe',-79,3,-70,8)}
+ if(ru)mounds(-80,-50,-80,-86,6)}
 function jCemetery(st){const x0=-11,x1=1,z0=-90,z1=-27,ru=st==='ruin',today=st==='today';part(today?'Cemetery':ru?'Cemetery, overgrown':'Cemetery',[1,0,-.6]);
  const wh=ru?1.1:1.8;B(x1-x0,wh,.6,'lime',(x0+x1)/2,0,z0);B(.6,wh,z1-z0,'lime',x1,0,(z0+z1)/2);B(x1-x0,wh,.6,'lime',(x0+x1)/2,0,z1);
  for(let i=0;i<4;i++)for(let j=0;j<14;j++){const x=x0+2+i*2.8+(rnd()-.5)*.6,z=z0+3+j*4.2+(rnd()-.5)*.8;if(today&&rnd()<.5)continue;crossM(x,0,z,.7,today?'stone':'wood')}
  part(null);if(today){[[-6,-80],[-4,-55],[-7,-35]].forEach(([x,z])=>tree(x,z,1));palm(-2,-66,1)}else tree(-5,-60,1)}
 // ---- eras
-function sjc1778(){jLand([['El Camino Real',z=>-78+z*.25,-120,40,4,'z']]);
+function sjc1778(){jLand([['El Camino Real',z=>-91+z*.6+(z<-60?-.35*(z+60):0),-120,55,4,'z']]);
  part('First adobe chapel, 1778',[0,.2,.4]);B(6,3.6,16,'adobe',-17,0,-28);B(1.3,2.4,.12,'plank',-17,0,-19.94);{const p=part(null,[0,.8,.4]);roof({cx:-17,cz:-28,y:3.6,span:6,rise:2.2,len:16.6,kind:'thatch',pd:p,pr:p})}
  part("Friars' house",[-.8,.1,.2]);B(11,3.2,5,'adobe',-32,0,-30);[-35,-29].forEach(x=>B(1.1,2.3,.12,'plank',x,0,-27.44));{const p=part(null,[-.8,.7,.2]);roof({cx:-32,cz:-30,y:3.2,span:5,rise:1.8,len:11.6,ry:PI/2,kind:'thatch',pd:p,pr:p})}
  sdHut(-36,-16,4,5.5,2.5,'Guard house for the soldiers',[-.8,0,.5]);
@@ -1813,12 +1814,12 @@ function sjc1778(){jLand([['El Camino Real',z=>-78+z*.25,-120,40,4,'z']]);
  part('Corral',[.8,0,-.5]);for(let i=0;i<30;i++){const a=i/30*2*PI;CY(.13,2,'pole',8+Math.cos(a)*7,0,-56+Math.sin(a)*5.5,6)}
  kiicha([[10,14,2.4],[18,20,2.6],[6,24,2.2],[22,10,2.5],[14,30,2.3],[-2,30,2.2],[26,26,2.1]],'Acjacheme, an Acjachemen village',[1,0,.4]);
  part(null);[[-60,0,1.1],[-10,10,1],[20,-30,1],[-70,-60,1.1],[-40,-80,1]].forEach(([x,z,s])=>tree(x,z,s))}
-function sjc1810(){jLand([['El Camino Real',z=>-78+z*.25,-130,45,4.4,'z']]);jcFull();jTower('full');jSerra('full');jQuad('full');jPlazaRange('full');jIndustry('full');jCemetery('full');
+function sjc1810(){jLand([['El Camino Real',z=>-91+z*.6+(z<-60?-.35*(z+60):0),-130,55,4.4,'z']]);jcFull();jTower('full');jSerra('full');jQuad('full');jPlazaRange('full');jIndustry('full');jCemetery('full');
  const rows=[];for(let r=0;r<3;r++)for(let c=0;c<2;c++)rows.push([-46+c*20,30+r*7]);part('Houses of Acjachemen families',[0,0,1]);rows.forEach(([x,z])=>{B(16,2.8,3.6,'adobe',x,0,z);for(let i=0;i<5;i++)B(.9,1.9,.1,'plank',x-6.4+i*3.2,0,z+1.86)});
  {const p=part(null,[0,.5,1]);rows.forEach(([x,z])=>roof({cx:x,cz:z,y:2.8,span:3.6,rise:1,len:16.4,ry:PI/2,pt:p,pd:p,pr:p,ts:1.3}))}
  part('Plaza',[0,.1,.6]);B(40,.06,40,'road',-34,0,0);
  part(null);[[-100,20,1.1],[20,20,1],[25,-40,1.1],[-105,-40,1],[10,40,1]].forEach(([x,z,s])=>tree(x,z,s))}
-function sjc1890(){jLand([['Road through the town',z=>-78+z*.25,-130,45,5,'z']]);jcRuin('ruin');jTower('ruin');jBellWall('ruin');jSerra('ruin');jQuad('ruin');jPlazaRange('ruin');jIndustry('ruin');jCemetery('ruin');
+function sjc1890(){jLand([['Road through the town',z=>-91+z*.6+(z<-60?-.35*(z+60):0),-130,55,5,'z']]);jcRuin('ruin');jTower('ruin');jBellWall('ruin');jSerra('ruin');jQuad('ruin');jPlazaRange('ruin');jIndustry('ruin');jCemetery('ruin');
  part(null);[[-100,20,1.1],[20,20,1],[25,-40,1.1],[-30,-5,1],[-105,-40,1]].forEach(([x,z,s])=>tree(x,z,s))}
 // ---- the Mission Basilica, 1984–86
 function jBasilica(){LM=new T.Matrix4().makeTranslation(-108.5,0,-179.7).multiply(new T.Matrix4().makeRotationY(-3*PI/4));const k='lime',st='stone',HW=14.5,NX=8.8,FZ=42;
@@ -1835,14 +1836,14 @@ function jBasilica(){LM=new T.Matrix4().makeTranslation(-108.5,0,-179.7).multipl
  [[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>{const ry=a?PI/2:0;[[18.9,2.0,3.3,3.56],[24.0,1.7,2.7,2.96]].forEach(([y,w,h,o])=>{const sh=new T.Shape();arch(sh,0,0,w,h);GW(sh,.1,'dark',tx+a*o,y,tz+b*o,ry)})});
  {const g=new T.SphereGeometry(1,24,10,0,2*PI,0,PI/2);put(g,'paint',tx,27.65,tz,0,2.8,2.2,2.8);g.dispose()}CY(.45,.8,k,tx,29.8,tz,8);crossM(tx,30.4,tz,.9,'dark');B(1.4,2.4,.1,'plank',tx,0,tz+4.35);
  LM=null}
-function sjcToday(){jLand([['Camino Capistrano',z=>-78+z*.25+(z<-60?.29*(z+60):0),-235,45,7,'z'],['El Camino Real',z=>18.7+z*.05+(z<-40?.2*(z+40):0),-235,35,6.5,'z'],['Ortega Highway',x=>29.5+x*.02,-72,40,7]],182);
+function sjcToday(){jLand([['Camino Capistrano',z=>-91+z*.6+(z<-60?-.35*(z+60):0),-235,55,8,'z'],['El Camino Real',z=>18.7+z*.05+(z<-40?.2*(z+40):0),-235,35,6.5,'z'],['Ortega Highway',x=>46+x*.02,-95,40,9]],182);
  jcRuin('today');jBasilica();jTower('today');jBellWall('today');jSerra('today');jQuad('today');jPlazaRange('today');jIndustry('today');jCemetery('today');
- part('Sacred Garden',[.2,.2,-.4]);B(4,.08,15.5,'leaf',-11,0,-15.75);[-12,-16,-20].forEach(z=>put(ICO,'leaf',-11,.7,z,0,1.1,.8,1.1));CY(.9,.5,'stone',-11,0,-11,10);
+ part('Sacred Garden',[.2,.2,-.4]);B(4.6,.08,15.5,'leaf',-15.3,0,-15.75);[-12,-16,-20].forEach(z=>put(ICO,'leaf',-15.3,.7,z,0,1.1,.8,1.1));CY(.9,.5,'stone',-15.3,0,-11,10);
  part('Entrance and museum store',[-.2,.1,1]);B(14,4.2,7,'lime',-44,0,18.5);B(5,4.2,10.6,'lime',-25.9,0,19.7);B(12,2.6,.6,'lime',-34,0,22);B(2.4,2.4,.1,'plank',-34,0,22.35);
  {const p=part(null,[-.2,.6,1]);roof({cx:-44,cz:18.5,y:4.2,span:7,rise:1.6,len:14.6,ry:PI/2,pt:p,pd:p,pr:p});roof({cx:-25.9,cz:19.7,y:4.2,span:5,rise:1.3,len:11,pt:p,pd:p,pr:p})}
  part(null);{const fx=-30.5,fz=10.2;CY(2.4,.7,'stone',fx,0,fz,14);CY(2.1,.6,'water',fx,.12,fz,14);CY(.3,1.4,'stone',fx,0,fz,8);CY(.9,.22,'stone',fx,1.4,fz,10)}
  B(32,.06,2.2,'road',-38,0,-2);B(2.2,.06,26,'road',-30.5,0,4);[[-46,-10],[-20,4],[-44,8],[-14,14],[-50,-16]].forEach(([x,z])=>put(ICO,'leaf',x,.6,z,rnd()*3,2.2,1,2));
- [[-40,4],[-25,-14],[-50,12],[-17,14]].forEach(([x,z])=>palm(x,z,1));[[-18,10,1],[-48,-4,1.1],[8,-30,1],[-100,14,1],[24,-50,1]].forEach(([x,z,s])=>tree(x,z,s));pepper(-56,26,.8)}
+ [[-40,4],[-32,-14],[-50,12],[-17,14]].forEach(([x,z])=>palm(x,z,1));[[-18,10,1],[-48,-4,1.1],[8,-30,1],[-100,14,1],[24,-50,1]].forEach(([x,z,s])=>tree(x,z,s));pepper(-56,26,.8)}
 // ---- San Gabriel
 const GA={L:44.2,W:10.6,H:8.8,t:1.4},GB=[-17.5,-13.5,-8.67,-3.78,1.1,6.0,10.86],GSD=3.53,GST=[11.44,15.13],GLH=3.8,GRC=[-20,-15];
 function gLand(roads){part(null);const g=new T.CircleGeometry(130,96);g.rotateX(-PI/2);put(g,'groundL',GRC[0],0,GRC[1]);g.dispose();
@@ -3404,7 +3405,7 @@ function son1832(){snLand('1832');snWood('1832');snConvento('1832');snChurch32()
 function son1890(){snLand('1890');snChapel('1890');snConvento('1890');snTown('1890')}
 function sonToday(){snLand('today');snChapel('today');snConvento('today');snCourt();snTown('today');
  part(null);[[-8,4,.8],[-6,-14,.9],[46,4,.7]].forEach(([x,z,s])=>tree(x,z,s));B(SN.W+2,.05,4,'leaf',0,0,2.4)}
-const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sg:[sg1776,sg1830,sg1890,sgToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],smi:[smi1797,smi1820,smi1890,smiToday],si:[si1804,si1820,si1890,siToday],lp:[lp1787,lp1820,lp1890,lpToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],scl:[scl1777,scl1820,scl1890,sclToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday]};
+const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],sg:[sg1776,sg1830,sg1890,sgToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],smi:[smi1797,smi1820,smi1890,smiToday],si:[si1804,si1820,si1890,siToday],lp:[lp1787,lp1820,lp1890,lpToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],scl:[scl1777,scl1820,scl1890,sclToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday]};
 // ---- assemble
 function finish(){parts.forEach(p=>{const g=new T.Group();p.fm=new Map();p.g.forEach((arr,M)=>{let geo=null;if(BGU&&arr.length>1){try{geo=BGU.mergeBufferGeometries(arr,false)}catch(e){geo=null}}
   const add=gg=>{const me=new T.Mesh(gg,M);me.castShadow=M.userData.fade?false:true;me.receiveShadow=true;g.add(me);let fl=p.fm.get(M);if(!fl)p.fm.set(M,fl=[]);fl.push(me);if(M.ink){const l=new T.LineSegments(new T.EdgesGeometry(gg,26),EDGE);g.add(l);fl.push(l)}};
