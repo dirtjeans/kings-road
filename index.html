@@ -3667,6 +3667,8 @@ build(era);goHome(era);size();turn(!red);
 .sp-hint{font:italic 15px var(--ital);color:var(--ink2);margin:6px 0 0}
 #cap,.capgrid,.keyh,#key{display:none!important}
 #m3dnote{display:none}
+#m3dnote.sp-mnote{display:block;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--rule);font:italic 16px/1.5 var(--ital);color:var(--ink2)}
+#m3dnote.sp-mnote::before{content:'About this model';display:block;margin:0 0 6px;font:400 17px var(--disp);font-style:normal;color:var(--red);letter-spacing:.04em}
 .sp-eras{position:absolute;left:10px;bottom:10px;z-index:6;width:min(480px,calc(100% - clamp(120px,min(17cqw,32cqh),280px) - 34px));background:rgba(247,240,222,.94);border:1px solid #8a7253;padding:5px 5px 3px}
 .sp-eras .eras{margin:0;border:0;background:none}
 .sp-eras .eras button{min-height:44px;padding:5px 4px}
@@ -3734,7 +3736,7 @@ const head=document.createElement('header');head.className='sp-head';const hl=do
 hl.append(mp.querySelector('p.meta'),$('mname'),$('mlede'));nav.append($('mstrip'),mp.querySelector('.mnav'));head.append(hl,nav);
 const text=document.createElement('aside');text.className='sp-text';const pic=document.createElement('figure');pic.className='sp-pic';pic.hidden=true;
 pic.innerHTML='<button type="button" aria-label="Enlarge the picture"><img alt=""></button><div class="sp-none"><span>No picture survives from these years.</span></div><figcaption><span></span><button type="button" class="mk-n" aria-label="Next picture" hidden></button></figcaption><p class="sp-cr"></p>';
-text.append(pic,$('mhist'),$('march'),$('mcurio'),$('mnone'));
+text.append(pic,$('mhist'),$('march'),$('mcurio'),$('mnone'));{const mn=$('m3dnote');if(mn){mn.classList.add('sp-mnote');text.append(mn)}}
 const st=document.createElement('div');st.className='sp-stage';const stage=$('stage');st.append(stage);const ctl=document.querySelector('#m3d .ctl');if(ctl){ctl.classList.add('mk-ctl');st.append(ctl)}
 const eb=document.createElement('div');eb.className='sp-eras';const nh=document.createElement('div');nh.className='sp-nh';nh.innerHTML='<p class="mk-yr"></p><button type="button" class="sp-tog" aria-controls="spnote" aria-expanded="true">Hide note</button>';
 const note=document.createElement('div');note.className='sp-note';note.id='spnote';note.setAttribute('aria-live','polite');eb.append(nh,note,$('eras'));eb.insertAdjacentHTML('beforeend','<p class="sp-hint">Pick an era to watch the mission change</p>');st.append(eb);
