@@ -2234,14 +2234,17 @@ function siBells(st){const{X}=SIC,k='lime',cx=X+3.1,cz=-.95,w=6.2,d=1.9;
  [-1,1].forEach(q=>{B(.55,.4,.55,k,cx+q*(w/2-.3),8.7,cz);put(CONE4,k,cx+q*(w/2-.3),9.55,cz,PI/4,.32,1,.32)});crossM(cx,10.95,cz,.55,'dark');
  [-1.3,1.3].forEach(dx=>put(BELL,'bronze',cx+dx,7.3,cz,0,.52,.52,.52));put(BELL,'bronze',cx,9.6,cz,0,.5,.5,.5)}
 // convento: 16 arches over 232 ft (HABS shows 10 left in 1936); one story at first, two stories since the restoration
+// a row of rooms drawn as walls, not a solid block, so the exploded view shows rooms under the roof, not a flat top
+function siRooms(xs,x1,zr,zb,hh,k,nr){const len=x1-xs,cx=(xs+x1)/2,cz=(zr+zb)/2,d=zr-zb;B(len,hh,.8,k,cx,0,zr-.4);B(len,hh,.8,k,cx,0,zb+.4);
+ [xs+.4,x1-.4].forEach(x=>B(.8,hh,d,k,x,0,cz));for(let i=1;i<nr;i++)B(.5,hh,d-1.6,k,xs+i*len/nr,0,cz);B(len-1.6,.08,d-1.6,'floor',cx,0,cz)}
 function siConvento(st){const{x0,x1,zf,zr,zb,zk,n}=SIV,k='lime',today=st==='today',ruin=st==='1890',bay=(x1-x0)/n;
  const xs=ruin?x1-10*bay:x0,len=x1-xs,cx=(xs+x1)/2,h=today?6.5:3.7,ah=today?4.65:3.7;
  part(today?'Convento and museum':ruin?'Convento, with ten arches left':"Convento: the friars' house",[-1,0,.5]);
  const ar=[],m=Math.round(len/bay);for(let i=0;i<m;i++)ar.push([-len/2+(i+.5)*bay,today?3.45:3.05,today?3.45:2.85]);
  GW(gshape(len,ah,0,ar),.9,k,cx,0,zf-.45);B(len,.1,-zr-.9,'floor',cx,0,(zr-.9)/2);
- B(len,today?6.5:4.4,zr-zb,k,cx,0,(zr+zb)/2);B(len+.4,.35,-zk+.4,'stone',cx,0,zk/2);
+ siRooms(xs,x1,zr,zb,today?6.5:4.4,k,Math.max(1,Math.round(m/2)));B(len+.4,.35,-zk+.4,'stone',cx,0,zk/2);
  for(let i=0;i<m;i++){const x=xs+(i+.5)*bay;if(i%2)B(1.1,2.5,.1,'plank',x,0,zr+.06);else B(.9,1.2,.1,'dark',x,1.6,zr+.06)}
- if(today){B(len,h-ah,-zk-.5,k,cx,ah,(zk-.5)/2);GW(gshape(len,ah,0,ar),.9,k,cx,0,zk+.45);
+ if(today){B(len,h-ah,.9,k,cx,ah,zf-.45);B(len,h-ah,.9,k,cx,ah,zk+.45);[xs+.45,x1-.45].forEach(x=>B(.9,h,-zk,k,x,0,zk/2));GW(gshape(len,ah,0,ar),.9,k,cx,0,zk+.45);
   for(let i=0;i<m;i++){const x=xs+(i+.5)*bay;B(.9,1.2,.1,'dark',x,5,-.44);B(.9,1.2,.1,'dark',x,5,zk-.06)}
   B(len,.12,.1,'wood',cx,5.5,.02);B(len,.1,.1,'wood',cx,4.75,.02);for(let i=0;i<=m*3;i++)B(.07,.75,.07,'wood',xs+i*len/(m*3),4.75,.02)}
  else{for(let i=0;i<=m;i++)B(.3,3.6,.3,'wood',xs+i*bay,0,zk+.3);B(len,.3,.3,'wood',cx,3.6,zk+.3)}
@@ -3510,7 +3513,7 @@ function son1832(){snLand('1832');snWood('1832');snConvento('1832');snChurch32()
 function son1890(){snLand('1890');snChapel('1890');snConvento('1890');snTown('1890')}
 function sonToday(){snLand('today');snChapel('today');nave({hw:SN.W/2-SN.t,zf:-SN.t,zb:-SN.L+SN.t,H:SN.H,rer:'blue',rer2:'white',dado:'blue',dh:1.1,pews:false,loft:false,pside:1,pk:'leaf',rail:'leaf'});snConvento('today');snCourt();snTown('today');
  part(null);[[-8,4,.8],[-6,-14,.9],[46,4,.7]].forEach(([x,z,s])=>tree(x,z,s));B(SN.W+2,.05,4,'leaf',0,0,2.4)}
-const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sg:[sg1776,sg1830,sg1890,sgToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],si:[si1804,si1820,si1890,siToday],lp:[lp1787,lp1820,lp1890,lpToday],smi:[smi1797,smi1820,smi1890,smiToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],scl:[scl1777,scl1820,scl1890,sclToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday]};
+const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sg:[sg1776,sg1830,sg1890,sgToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],lp:[lp1787,lp1820,lp1890,lpToday],smi:[smi1797,smi1820,smi1890,smiToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],scl:[scl1777,scl1820,scl1890,sclToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],si:[si1804,si1820,si1890,siToday]};
 // ---- assemble
 function finish(now){parts.forEach(p=>{const g=new T.Group();p.fm=new Map();p.g.forEach((arr,M)=>{let geo=null;if(BGU&&arr.length>1){try{geo=BGU.mergeBufferGeometries(arr,false)}catch(e){geo=null}}
   const add=gg=>{const me=new T.Mesh(gg,M);me.castShadow=M.userData.fade?false:true;me.receiveShadow=true;g.add(me);let fl=p.fm.get(M);if(!fl)p.fm.set(M,fl=[]);fl.push(me);if(M.ink){const l=new T.LineSegments(new T.EdgesGeometry(gg,26),EDGE);g.add(l);fl.push(l)}};
@@ -3655,14 +3658,20 @@ let lastT=0;function loop(){if(!vis){looping=false;lastT=0;return}const now=perf
 function render(){const w=host.clientWidth,h=host.clientHeight,op=1;keyEl.classList.toggle('dim',op<.5);const vis=[];
  parts.forEach((p,k)=>{const up=k===sK?sL*sE/.45:0;p.o.position.copy(p.d).multiplyScalar(eC*K);p.o.position.y+=up;if(p.el){v.copy(p.c).addScaledVector(p.d,eC*K);v.y+=up;v.project(cam);const on=v.z<1&&op>0&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
   p.el.style.opacity=on?op:0;p.el.style.pointerEvents=on&&op>.3?'auto':'none';if(on){const ax=(v.x+1)/2*w,ay=(1-v.y)/2*h;vis.push({k,p,ax,ay,x:ax,y:ay})}}});
- // pins that would overlap are pushed apart; a fine leader line runs from each moved pin back to its part, as on an engraved plate
- const S=27;for(let it=0;it<12;it++){let mv=false;for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){const a=vis[i],b=vis[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=S)continue;
-   if(d<.01){const t=(b.k*2.39996)%(2*PI);dx=Math.cos(t);dy=Math.sin(t);d=1}const f=(S-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;mv=true}if(!mv)break;
-   if(it===5)vis.forEach(q=>{const dx=q.x-q.ax,dy=q.y-q.ay,d=Math.hypot(dx,dy);if(d>5&&d<34){q.x=q.ax+dx/d*34;q.y=q.ay+dy/d*34}})}
- let ln='',dt='';vis.forEach(q=>{q.x=Math.min(w-13,Math.max(13,q.x));q.y=Math.min(h-13,Math.max(13,q.y));const dx=q.x-q.ax,dy=q.y-q.ay,d=Math.hypot(dx,dy);
-  if(d>8){const ex=q.x-dx/d*12,ey=q.y-dy/d*12;ln+=`M${q.ax.toFixed(1)} ${q.ay.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;dt+=`M${(q.ax-2.2).toFixed(1)} ${q.ay.toFixed(1)}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0`}
-  q.p.el.style.transform=`translate(${(q.x-12).toFixed(1)}px,${(q.y-12).toFixed(1)}px)`;
-  if(q.k===selK&&!info.hidden){const iw=info.offsetWidth,ih=info.offsetHeight;let x=q.x+22;if(x+iw>w-8)x=q.x-22-iw;x=Math.max(8,x);const y=Math.min(h-ih-8,Math.max(8,q.y-ih/2));info.style.left=x+'px';info.style.top=y+'px'}});
+ // pins that would overlap are pushed apart. The layout carries over from frame to frame (each pin moves with its part, then eases
+ // back toward it), so pins glide instead of jumping or swapping sides; a fine leader line runs from a moved pin back to its part
+ const S=27,sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+ vis.forEach(q=>{const l=q.p.lay;if(l){q.x=l.x+(q.ax-l.ax);q.y=l.y+(q.ay-l.ay);q.x+=(q.ax-q.x)*.1;q.y+=(q.ay-q.y)*.1}});
+ for(let it=0;it<6;it++)for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){const a=vis[i],b=vis[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=S)continue;
+  if(d<.01){const t=(b.k*2.39996)%(2*PI);dx=Math.cos(t);dy=Math.sin(t);d=1}const f=(S-d)/2/d*.6;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}
+ const seen=new Set();let ln='',dt='';vis.forEach(q=>{let dx=q.x-q.ax,dy=q.y-q.ay,d=Math.hypot(dx,dy);if(d>70){q.x=q.ax+dx/d*70;q.y=q.ay+dy/d*70;dx=q.x-q.ax;dy=q.y-q.ay;d=70}
+  q.p.lay={x:q.x,y:q.y,ax:q.ax,ay:q.ay};seen.add(q.p);
+  // shown a little farther out than its resting place, by an amount that grows smoothly with the push, so the leader line can be seen
+  const e=d>.01?18*sm(3,13,d)/d:0;let px=q.x+dx*e,py=q.y+dy*e;px=Math.min(w-13,Math.max(13,px));py=Math.min(h-13,Math.max(13,py));
+  const ex=px-q.ax,ey=py-q.ay,de=Math.hypot(ex,ey);if(de>12.5){const lx=px-ex/de*12,ly=py-ey/de*12;ln+=`M${q.ax.toFixed(1)} ${q.ay.toFixed(1)}L${lx.toFixed(1)} ${ly.toFixed(1)}`;dt+=`M${(q.ax-2.2).toFixed(1)} ${q.ay.toFixed(1)}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0`}
+  q.p.el.style.transform=`translate(${(px-12).toFixed(1)}px,${(py-12).toFixed(1)}px)`;
+  if(q.k===selK&&!info.hidden){const iw=info.offsetWidth,ih=info.offsetHeight;let x=px+22;if(x+iw>w-8)x=px-22-iw;x=Math.max(8,x);const y=Math.min(h-ih-8,Math.max(8,py-ih/2));info.style.left=x+'px';info.style.top=y+'px'}});
+ parts.forEach(p=>{if(p.lay&&!seen.has(p))p.lay=null});
  if(lnEl){if(lnEl.firstChild.getAttribute('d')!==ln)lnEl.firstChild.setAttribute('d',ln);if(lnEl.lastChild.getAttribute('d')!==dt)lnEl.lastChild.setAttribute('d',dt)}
  nscUpd(w,h);
  R.render(scene,cam)}
