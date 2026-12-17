@@ -1488,7 +1488,7 @@ const SD={L:44,W:10.6,H:8.6,t:1.6},SX=SD.W/2,SF=SD.L/2;
 function nave(o){const L0=LM,[ax,az,ar]=o.at||[0,0,0];if(ax||az||ar)LM=(L0?L0.clone():new T.Matrix4()).multiply(new T.Matrix4().makeTranslation(ax,0,az)).multiply(new T.Matrix4().makeRotationY(ar));
  const{hw,zf,zb,H=7.5,y=0,fl='floor',rer='gilt',rer2='white',dado=null,dh=1.3,loft=true,pul=true,alt=true,pews=true,aisle=1.5,rw=.82}=o,L=zf-zb,
   sd=o.sanc||Math.min(7,Math.max(3.4,L*.16)),R=o.rh||Math.min(H*.74,7.2),W=Math.min(2*hw-.5,2*hw*rw),ld=Math.min(5,L*.13),yl=Math.min(4.2,H*.52);
- part(o.label===undefined?'Inside the church today':o.label,o.d||[0,-.18,0]).inside=true;
+ {const q=part(o.label===undefined?'Inside the church today':o.label,o.d||[0,-.18,0]);q.inside=q.nv=true}
  if(alt){B(2*hw,.06,L,fl,0,y,(zf+zb)/2);B(2*hw,.32,sd,'stone',0,y+.06,zb+sd/2);B(Math.min(2*hw,4.2),.16,.55,'stone',0,y+.06,zb+sd+.27);
   B(Math.min(2.4,hw),1,.95,'white',0,y+.38,zb+sd*.58);B(Math.min(2.6,hw+.2),.1,1.1,rer2==='white'?rer:rer2,0,y+1.38,zb+sd*.58);
   const yb=y+.38,nc=W>5.2?3:1;B(W,R,.4,rer,0,yb,zb+.2);B(W*.42,R*.2,.36,rer,0,yb+R,zb+.2);
@@ -1916,7 +1916,7 @@ function gChurch(st){const{L,W,H,t}=GA,X=L/2,Z=W/2,k='lime',ru=st==='ruin',today
   B(1.9,.22,.3,k,GSD,4.25,Z+.15);B(1.6,2.3,.2,k,GSD,4.45,Z+.1);[-1,1].forEach(q=>B(.22,2.3,.3,k,GSD+q*.68,4.45,Z+.15));{const ns=new T.Shape();arch(ns,0,0,.62,1.35);GW(ns,.06,'dark',GSD,5.05,Z+.2)}B(2.1,.28,.42,k,GSD,6.75,Z+.2);
   B(.6,.45,.05,'dark',-15.5,2.6,Z+.01)}
  part(null,[0,0,-1]);B(L,H,t,k,0,0,-Z+t/2);for(let i=0;i<7;i++)B(.7,2.6,.12,'dark',-X+4.2+i*5.6,5.2,-Z-.01);
- part('Capped buttresses',[0,.2,1.4]);[-X+.55,...GB].forEach(x=>{B(1.15,H+.2,1.3,k,x,0,Z+.65);finial(x,H+.2,Z+.65,.95)});[-X+.6,-15.4,-9.8,-4.2,1.4,7.0,12.6,X-.6].forEach(x=>{B(1.3,H+.2,1.6,k,x,0,-Z-.8);finial(x,H+.2,-Z-.8)});
+ part('Capped buttresses',[0,.2,1.4]);[-X+.55,...GB].forEach(x=>{B(1.15,H+.2,1.3,k,x,0,Z+.65);finial(x,H+.2,Z+.65,.95)});part(null,[0,.2,-1.4]);[-X+.6,-15.4,-9.8,-4.2,1.4,7.0,12.6,X-.6].forEach(x=>{B(1.3,H+.2,1.6,k,x,0,-Z-.8);finial(x,H+.2,-Z-.8)});
  part(today?'Front door at the east end':'Main door at the east end',[1.2,0,0]);GW(gshape(W,H,3.0,[[0,2.4,4.4]],[rectH(0,5.5,1,1.5),archH(-2.6,2.6,.7,1.3),archH(2.6,2.6,.7,1.3)]),t,k,X-t/2,0,0,PI/2);B(.12,4.4,2.4,'plank',X-t/2,0,0);[-2.6,2.6].forEach(z=>B(.12,1.3,.8,'lime',X-t+.2,2.6,z));B(.35,.35,W+.3,k,X+.12,H-.35,0);crossM(X-t/2,H+3,0,1,'dark');
  part(null,[-1.2,0,0]);GW(gshape(W,H,3.0),t,k,-X+t/2,0,0,PI/2);
  part('Outside stair to the choir loft',[.6,0,1.6]);{const[a,b]=GST,n=14,r=(b-a)/n,D=1.5;for(let i=0;i<n;i++){const h=(i+1)*GLH/n;B(r+.01,h,D-.45,'stone',a+(i+.5)*r,0,Z+(D-.45)/2);B(r+.01,h+.85,.45,k,a+(i+.5)*r,0,Z+D-.225)}
@@ -3526,7 +3526,7 @@ function son1832(){snLand('1832');snWood('1832');snConvento('1832');snChurch32()
 function son1890(){snLand('1890');snChapel('1890');snConvento('1890');snTown('1890')}
 function sonToday(){snLand('today');snChapel('today');nave({hw:SN.W/2-SN.t,zf:-SN.t,zb:-SN.L+SN.t,H:SN.H,rer:'blue',rer2:'white',dado:'blue',dh:1.1,pews:false,loft:false,pside:1,pk:'leaf',rail:'leaf'});snConvento('today');snCourt();snTown('today');
  part(null);[[-8,4,.8],[-6,-14,.9],[46,4,.7]].forEach(([x,z,s])=>tree(x,z,s));B(SN.W+2,.05,4,'leaf',0,0,2.4)}
-const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sg:[sg1776,sg1830,sg1890,sgToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],lp:[lp1787,lp1820,lp1890,lpToday],smi:[smi1797,smi1820,smi1890,smiToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],scl:[scl1777,scl1820,scl1890,sclToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],si:[si1804,si1820,si1890,siToday]};
+const BUILDS={slo:[e1772,e1820,e1880,eToday],sd:[sd1769,sd1813,sd1890,sdToday],slr:[slr1798,slr1830,slr1890,slrToday],sjc:[sjc1778,sjc1810,sjc1890,sjcToday],sfe:[sfe1797,sfe1820,sfe1890,sfeToday],sbv:[sbv1782,sbv1820,sbv1890,sbvToday],sb:[sb1786,sb1820,sb1890,sbToday],lp:[lp1787,lp1820,lp1890,lpToday],smi:[smi1797,smi1820,smi1890,smiToday],sa:[sa1771,sa1820,sa1890,saToday],sol:[sol1791,sol1820,sol1890,solToday],car:[car1771,car1820,car1890,carToday],sjb:[sjb1797,sjb1820,sjb1890,sjbToday],scl:[scl1777,scl1820,scl1890,sclToday],sjo:[sjo1797,sjo1830,sjo1890,sjoToday],dol:[dol1776,dol1830,dol1890,dolToday],sra:[sra1817,sra1830,sra1890,sraToday],son:[son1823,son1832,son1890,sonToday],scz:[scz1791,scz1820,scz1890,sczToday],si:[si1804,si1820,si1890,siToday],sg:[sg1776,sg1830,sg1890,sgToday]};
 // ---- assemble
 function finish(now){hollow();parts.forEach(p=>{const g=new T.Group();p.fm=new Map();p.g.forEach((arr,M)=>{let geo=null;if(BGU&&arr.length>1){try{geo=BGU.mergeBufferGeometries(arr,false)}catch(e){geo=null}}
   const add=gg=>{const me=new T.Mesh(gg,M);me.castShadow=M.userData.fade?false:true;me.receiveShadow=true;g.add(me);let fl=p.fm.get(M);if(!fl)p.fm.set(M,fl=[]);fl.push(me);if(M.ink){const l=new T.LineSegments(new T.EdgesGeometry(gg,26),EDGE);g.add(l);fl.push(l)}};
@@ -3536,9 +3536,18 @@ function finish(now){hollow();parts.forEach(p=>{const g=new T.Group();p.fm=new M
  parts.forEach(p=>{bx.makeEmpty();p.o.traverse(o=>{if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);bx.expandByPoint(v.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld))}}else if(o.isMesh){o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
   p.box=bx.clone();p.c=bx.isEmpty()?new T.Vector3():bx.getCenter(new T.Vector3());if(!bx.isEmpty())p.c.y=Math.min(bx.max.y+.6,p.c.y+12)});
  // today: a church's inside moves with its walls in the exploded view, and the roof over it rises well clear, so the inside shows
- if(now){const ins=parts.filter(p=>!p.box.isEmpty()&&(p.inside||/altar|reredos/i.test(p.label||'')));ins.forEach(p=>p.inside=true);
+ if(now){const ins=parts.filter(p=>!p.box.isEmpty()&&(p.inside||/reredos|altarpiece|side altars|floor and altar/i.test(p.label||'')));ins.forEach(p=>p.inside=true);
   const inXZ=(b,c)=>c.x>b.min.x&&c.x<b.max.x&&c.z>b.min.z&&c.z<b.max.z;
-  ins.forEach(p=>{let best=null,ba=1e9;parts.forEach(q=>{const b=q.box;if(q.inside||!b||b.isEmpty()||b.min.y>1||b.max.y<4||!inXZ(b,p.c))return;const a=(b.max.x-b.min.x)*(b.max.z-b.min.z);if(a<ba){ba=a;best=q}});p.d.copy(best?best.d:new T.Vector3());
+  // the inside follows the walls along its two long sides: the smallest ground-standing part found just inside each side
+  // wall. If the two sides move apart (walls that explode outward one by one) it stays put, halfway between them.
+  const pick=(x,z)=>{let best=null,ba=1e9;parts.forEach(q=>{const b=q.box;if(q.inside||!b||b.isEmpty()||b.min.y>1||b.max.y<4)return;if(x<b.min.x||x>b.max.x||z<b.min.z||z>b.max.z)return;const a=(b.max.x-b.min.x)*(b.max.z-b.min.z);if(a<ba){ba=a;best=q}});return best};
+  ins.forEach(p=>{const b=p.box,sx=b.max.x-b.min.x,sz=b.max.z-b.min.z,ax=sx>=sz;
+   const side=s=>{const v=new Map();[.3,.5,.7].forEach(f=>{const q=ax?pick(b.min.x+f*sx,s<0?b.min.z-.3:b.max.z+.3):pick(s<0?b.min.x-.3:b.max.x+.3,b.min.z+f*sz);if(q)v.set(q,(v.get(q)||0)+1)});let best=null,bv=0;v.forEach((n,q)=>{if(n>bv){bv=n;best=q}});return best};
+   const A=side(-1),Bs=side(1);let best=null;if(!A&&!Bs){let ba=1e9;parts.forEach(q=>{const qb=q.box;if(q.inside||!qb||qb.isEmpty()||qb.min.y>1||qb.max.y<4||!inXZ(qb,p.c))return;const a=(qb.max.x-qb.min.x)*(qb.max.z-qb.min.z);if(a<ba){ba=a;best=q}})}
+   if(A&&Bs)p.d.copy(A.d).add(Bs.d).multiplyScalar(.5);else p.d.copy((A||Bs||best||{d:new T.Vector3()}).d);})
+  // other inside parts of the same church (floor, altar, side altars) move with the nave's
+  ;ins.forEach(p=>p.st=!!p.nv);for(let r=0;r<3;r++)ins.forEach(p=>{if(p.st)return;const m=ins.find(q=>q.st&&!(q.box.max.x<p.box.min.x||q.box.min.x>p.box.max.x||q.box.max.z<p.box.min.z||q.box.min.z>p.box.max.z));if(m){p.d.copy(m.d);p.st=true}})
+  ;ins.forEach(p=>{
    parts.forEach(q=>{const b=q.box;if(q===p||q.inside||q.lift||!b||b.isEmpty())return;if(b.min.y>3&&inXZ(b,p.c)){q.lift=1;q.d.y+=1.15}})})}
  window.krParts=parts}
 let eT=+ex.value,eC=eT,eSlow=false,sK=-1,sE=0,sT=0,sL=0;const vU=new T.Vector3();const K=12;
